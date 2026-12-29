@@ -1,0 +1,28 @@
+databases:
+  - name: quietinvoice-db
+    databaseName: quietinvoice
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "16"
+    ipAllowList: [] # reachable only from Render's private network
+services:
+  - type: web
+    name: quietinvoice
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: claude/wonderful-cannon-9a13ly
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase: { name: quietinvoice-db, property: connectionString }
+      - key: DATA_KEY # keep a copy: without it, stored invoices cannot be read
+        generateValue: true
+      - key: ONE_CLICK_API_KEY # entered in the dashboard, never committed
+        sync: false
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
