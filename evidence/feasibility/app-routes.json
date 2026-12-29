@@ -1,0 +1,70 @@
+{
+  "checkedAt": "2026-12-29T22:32:43.099Z",
+  "kind": "dry quotes; no funds moved",
+  "routes": [
+    {
+      "route": "USDT on BNB Chain -> USDC on Base",
+      "ok": true,
+      "status": 201,
+      "supplierReceives": "5",
+      "costAtMost": "5.061204",
+      "seconds": 14
+    },
+    {
+      "route": "USDT on BNB Chain -> USDC on Arbitrum",
+      "ok": true,
+      "status": 201,
+      "supplierReceives": "5",
+      "costAtMost": "5.066697",
+      "seconds": 11
+    },
+    {
+      "route": "USDT on BNB Chain -> USDT on BNB Chain",
+      "ok": true,
+      "status": 201,
+      "supplierReceives": "5",
+      "costAtMost": "5.060511",
+      "seconds": 13
+    },
+    {
+      "route": "USDT on BNB Chain -> USDC on BNB Chain",
+      "ok": true,
+      "status": 201,
+      "supplierReceives": "5",
+      "costAtMost": "5.067304",
+      "seconds": 15
+    },
+    {
+      "route": "USDC on BNB Chain -> USDC on Base",
+      "ok": true,
+      "status": 201,
+      "supplierReceives": "5",
+      "costAtMost": "5.056882",
+      "seconds": 14
+    },
+    {
+      "route": "USDC on BNB Chain -> USDC on Arbitrum",
+      "ok": true,
+      "status": 201,
+      "supplierReceives": "5",
+      "costAtMost": "5.062741",
+      "seconds": 11
+    },
+    {
+      "route": "USDC on BNB Chain -> USDT on BNB Chain",
+      "ok": true,
+      "status": 201,
+      "supplierReceives": "5",
+      "costAtMost": "5.058864",
+      "seconds": 15
+    },
+    {
+      "route": "USDC on BNB Chain -> USDC on BNB Chain",
+      "ok": true,
+      "status": 201,
+      "supplierReceives": "5",
+      "costAtMost": "5.060507",
+      "seconds": 13
+    }
+  ]
+}
