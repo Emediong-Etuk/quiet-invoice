@@ -23,7 +23,7 @@ function Body({ me }: { me: `0x${string}` }) {
     if (wallet.chainId !== 56) await switchChain({ chainId: 56, connector: w.connector });
     // chainId makes the wallet refuse if it is on any other network.
     const hash = await write({ address: ASSETS[t.asset].contract, abi: erc20Abi, functionName: 'transfer', args: [t.depositAddress, BigInt(t.amount)], chainId: 56, ...w });
-    sessionStorage.setItem(`topup:${t.id}`, hash); setQuote(null); setAmount('');
+    setQuote(null); setAmount('');
     await api(`topups/${t.id}`, { body: { txHash: hash } }); await qc.invalidateQueries({ queryKey: ['topups'] });
   });
   const pubOf = (k: (typeof SOURCE_KEYS)[number]) => pub.data?.[SOURCE_KEYS.indexOf(k)]?.result as bigint | undefined, low = quote && pubOf(quote.asset) !== undefined && pubOf(quote.asset)! < BigInt(quote.amount);

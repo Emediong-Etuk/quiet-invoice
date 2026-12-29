@@ -13,6 +13,7 @@ export function explain(e: unknown): string {
   if (e instanceof ApiError) return e.message;
   const x = e as { name?: string; shortMessage?: string; message?: string };
   if (/UserRejected/.test(x.name ?? '') || /reject|denied/i.test(x.message ?? '')) return 'You declined the request in your wallet. Nothing was sent.';
+  if (/insufficient funds/i.test(x.message ?? '')) return 'Your wallet needs a little more BNB to pay for gas. Nothing was sent.';
   return x.shortMessage ?? 'Something went wrong. Nothing more was sent.';
 }
 export function download(name: string, content: BlobPart, type = 'application/json') {

@@ -5,9 +5,10 @@
 | Suite | Result | What is real |
 | - | - | - |
 | Unit | 69 of 69 passed | Pure functions, no mocks |
-| Integration | 26 of 26 passed | Real PostgreSQL. **NEAR Intents and chain reads are mocked** |
+| Integration | 27 of 27 passed | Real PostgreSQL. **NEAR Intents and chain reads are mocked** |
 | Security | 23 of 23 passed | Real PostgreSQL and request handling. **NEAR Intents and chain reads are mocked** |
 | End to end, desktop and mobile | 9 of 9 passed | Real browser, server and signatures. Journey A uses **live** NEAR Intents quotes; B and C start from **mocked** settlements |
+| Hosted app | 8 of 8 passed | The deployed site: live quote, live private balance (empty), and the exact top-up transaction, which the test wallet declines. The wallet's public balance is **mocked** in the top-up test |
 | Offered routes | 8 of 8 quoted | **Live** signed confidential quotes, dry run |
 
 Coverage was not measured. An earlier end-to-end run failed 1 of 9: a performance script had used up the
@@ -20,8 +21,6 @@ error from an invalid link, and a test covers it.
   tested, but only with an unfunded wallet.
 - Whether NEAR Intents always reports the payout transaction for a confidential payment is unknown
   until one settles. The app waits rather than assuming.
-- The private balance display could not be tested here: this environment's proxy adds the partner key
-  to that request, and the API then answers 401. It worked without the key.
 - No screen reader test and no testing with real wallet extensions.
 
 ## Live test of an unfunded payment

@@ -7,8 +7,16 @@ receives the exact amount in stablecoins on their own network. Someone reading t
 see which business paid. Both sides get a receipt they can check, and an auditor can be shown one
 invoice without seeing the rest.
 
+| | |
+| - | - |
+| App | https://quietinvoice-r4i4.onrender.com |
+| Demo center | https://quietinvoice-r4i4.onrender.com/demo |
+| Verify a payment | https://quietinvoice-r4i4.onrender.com/verify |
+
+The free server sleeps when idle, so the first visit can take up to a minute.
+
 > **Status, 29 December 2026:** live confidential quotes, signing and submission work against
-> production. **No real payment has settled yet**, and the app is not yet hosted.
+> production. **No real payment has settled yet.**
 
 ## The problem
 
@@ -129,7 +137,7 @@ Open http://localhost:3000/preview for the sample app, which needs no wallet. Re
 Download the receipt file from the app, then:
 
 ```bash
-npm run verify -- receipt.json --app https://the-app-address
+npm run verify -- receipt.json --app https://quietinvoice-r4i4.onrender.com
 ```
 
 It reads the payout directly from the chain. Exit code 0 means verified, 1 failed, 2 could not be
@@ -150,6 +158,7 @@ No contract addresses, because there is no contract. Token contracts are in
 | `npm run test:integration` | Payment lifecycle on PostgreSQL, NEAR Intents mocked |
 | `npm run test:security` | Access control, tampering, injection |
 | `npm run test:e2e` | Browser journeys against a running production build |
+| `BASE_URL=https://… npm run test:e2e` | Checks of a deployed app with an empty wallet; moves no funds |
 | `npm run check:routes` | Live confidential quote for every offered route; moves no funds |
 
 Integration and security tests use `TEST_DATABASE_URL`. The end-to-end tests need the same

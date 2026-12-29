@@ -49,6 +49,8 @@ async function refresh(r: Row): Promise<Row> {
   if (s?.status === 'SUCCESS') status = 'credited';
   else if (s?.status === 'REFUNDED') [status, note] = ['refunded', 'Returned to your wallet, less the network fee'];
   else if (s?.status === 'FAILED') [status, note] = ['failed', 'NEAR Intents reported a failure'];
+  // Sent, but the tab closed before the app learned the transaction.
+  else if (!r.tx_hash && s && ['KNOWN_DEPOSIT_TX', 'PROCESSING'].includes(s.status)) [status, note] = ['submitted', 'Received. Moving into your private balance.'];
   else if (r.tx_hash) {
     const a = ASSETS[r.asset];
     const seen = await verifyTransfer(deps().chain('bsc'), r.tx_hash as Hex, { token: a.contract, recipient: r.deposit_address, minimum: BigInt(r.amount), confirmations: CHAINS.bsc.confirmations }).catch(() => null);
@@ -59,5 +61,5 @@ async function refresh(r: Row): Promise<Row> {
 }
 export async function listTopups(owner: string) {
   const { rows } = await pool().query("SELECT * FROM topups WHERE owner = $1 AND (status <> 'quoted' OR created_at > now() - interval '1 day') ORDER BY created_at DESC LIMIT 20", [owner]);
-  return Promise.all((rows as Row[]).map(async (r) => view(r.status === 'submitted' ? await refresh(r) : r)));
+  return Promise.all((rows as Row[]).map(async (r) => view(['quoted', 'submitted'].includes(r.status) ? await refresh(r) : r)));
 }

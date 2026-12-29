@@ -153,5 +153,11 @@ describe('drafts, listing, evidence and top-ups', () => {
     await expect(submitTopup(wallet().address, top.id, { txHash: hash() })).rejects.toThrow();
     w.report(top.depositAddress, 'SUCCESS'); expect((await listTopups(me.address))[0]!.status).toBe('credited');
   });
+  it('finds a top-up that was sent but never reported by the browser', async () => {
+    const me = wallet(); w.mutateQuote = (q) => ({ ...q, quote: { ...q.quote, amountIn: '5000000000000000000', depositAddress: `0x${hash().slice(2, 42)}` } });
+    const top = await quoteTopup(me.address, { asset: 'usdt-bsc', amount: '5' }); w.report(top.depositAddress, 'PENDING_DEPOSIT'); expect((await listTopups(me.address))[0]!.status).toBe('quoted');
+    w.report(top.depositAddress, 'PROCESSING'); expect((await listTopups(me.address))[0]!.status).toBe('submitted');
+    w.report(top.depositAddress, 'SUCCESS'); expect((await listTopups(me.address))[0]!.status).toBe('credited');
+  });
   it('does nothing when there is nothing to reconcile', async () => { const me = wallet(), { id } = await createInvoice(me.address, invoice()); await reconcile(id); expect(await livePayment(id)).toBeNull(); });
 });
