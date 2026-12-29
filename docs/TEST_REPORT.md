@@ -5,7 +5,7 @@
 | Suite | Result | What is real |
 | - | - | - |
 | Unit | 69 of 69 passed | Pure functions, no mocks |
-| Integration | 25 of 25 passed | Real PostgreSQL. **NEAR Intents and chain reads are mocked** |
+| Integration | 26 of 26 passed | Real PostgreSQL. **NEAR Intents and chain reads are mocked** |
 | Security | 23 of 23 passed | Real PostgreSQL and request handling. **NEAR Intents and chain reads are mocked** |
 | End to end, desktop and mobile | 9 of 9 passed | Real browser, server and signatures. Journey A uses **live** NEAR Intents quotes; B and C start from **mocked** settlements |
 | Offered routes | 8 of 8 quoted | **Live** signed confidential quotes, dry run |

@@ -121,6 +121,7 @@ export async function submitPayment(owner: string, invoiceId: string, paymentId:
     return { payload, depositAddress: p.deposit_address };
   });
   if (!step) return { duplicate: true };
+  clock.__qi_next = 0;
   try {
     const { intentHash } = await deps().oneClick.submitIntent(step.payload, encoded);
     await pool().query('UPDATE payments SET intent_hash = $2 WHERE id = $1', [paymentId, intentHash]);
@@ -240,6 +241,16 @@ async function settle(p: PaymentRow, s: ExecutionStatus) {
 }
 
 export async function reconcileAll() {
-  const { rows } = await pool().query("SELECT DISTINCT invoice_id FROM payments WHERE state = 'submitted' OR (state = 'failed' AND submitted_at > now() - interval '7 days')");
+  const { rows } = await pool().query("SELECT invoice_id, bool_or(state = 'submitted') AS live FROM payments WHERE state = 'submitted' OR (state = 'failed' AND submitted_at > now() - interval '7 days') GROUP BY invoice_id");
   for (const r of rows) await reconcile(r.invoice_id).catch(() => {});
+  return rows.some((r) => r.live as boolean);
+}
+// On globalThis because the background timer and the API routes are separate bundles.
+const clock = globalThis as { __qi_next?: number };
+/** Checks every 20 seconds while a payment is live, otherwise every 15 minutes so an idle database can sleep. */
+export async function backgroundTick() {
+  if (Date.now() < (clock.__qi_next ?? 0)) return;
+  clock.__qi_next = Infinity; // no overlapping runs; a submission resets it to 0
+  let next = 20_000;
+  try { if (!(await reconcileAll())) next = 15 * 60_000; } finally { if (clock.__qi_next === Infinity) clock.__qi_next = Date.now() + next; }
 }

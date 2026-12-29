@@ -1,10 +1,3 @@
-databases:
-  - name: quietinvoice-db
-    databaseName: quietinvoice
-    plan: free
-    region: frankfurt
-    postgresMajorVersion: "16"
-    ipAllowList: [] # reachable only from Render's private network
 services:
   - type: web
     name: quietinvoice
@@ -13,16 +6,16 @@ services:
     region: frankfurt
     branch: claude/wonderful-cannon-9a13ly
     buildCommand: npm ci --include=dev && npm run build
-    startCommand: npm start
-    healthCheckPath: /api/health
+    startCommand: npm start # migrates first, so a release without a database never goes live
+    healthCheckPath: /api/live # does not touch the database, so Neon can sleep
     envVars:
       - key: NODE_VERSION
         value: "22"
-      - key: DATABASE_URL
-        fromDatabase: { name: quietinvoice-db, property: connectionString }
-      - key: DATA_KEY # keep a copy: without it, stored invoices cannot be read
-        generateValue: true
+      - key: DATABASE_URL # Neon direct (not pooled) connection string, entered in the dashboard
+        sync: false
       - key: ONE_CLICK_API_KEY # entered in the dashboard, never committed
         sync: false
+      - key: DATA_KEY # keep a copy: without it, stored invoices cannot be read
+        generateValue: true
       - key: NEXT_TELEMETRY_DISABLED
         value: "1"

@@ -5,7 +5,7 @@ import { checkReceiptFile } from '@/lib/receipt';
 import { pool } from '@/server/db';
 import { OneClickError } from '@/server/deps';
 import { cancelInvoice, createInvoice, expireOverdue, listInvoices, updateInvoice } from '@/server/invoices';
-import { livePayment, prepareSignature, reconcile, requestQuote, submitPayment } from '@/server/payments';
+import { backgroundTick, livePayment, prepareSignature, reconcile, requestQuote, submitPayment } from '@/server/payments';
 import { publicVerification, publishedEvidence, receiptFor, setPublished } from '@/server/settlements';
 import { listTopups, quoteTopup, submitTopup } from '@/server/topups';
 import { check, hash, invoice, mockWorld, statusOf, toAuthorizing, toSubmitted, wallet } from '../helpers';
@@ -120,6 +120,16 @@ describe('expiry', () => {
     await pool().query("UPDATE invoices SET due_at = now() - interval '1 minute' WHERE id = ANY($1)", [[a.id, b.id]]);
     await expireOverdue(); expect([await statusOf(a.id), await statusOf(b.id)]).toEqual(['EXPIRED', 'SOURCE_SUBMITTED']);
     await expect(prepareSignature(a.me.address, a.id, a.paymentId)).rejects.toThrow();
+  });
+});
+describe('background checks', () => {
+  it('rest while idle, and resume as soon as a payment is submitted', async () => {
+    const g = globalThis as { __qi_next?: number };
+    await pool().query("UPDATE payments SET state = 'abandoned' WHERE state IN ('submitted', 'failed')");
+    g.__qi_next = 0; await backgroundTick(); expect(g.__qi_next - Date.now()).toBeGreaterThan(600_000);
+    const s = await toSubmitted(); expect(g.__qi_next).toBe(0);
+    w.report(s.deposit, 'SUCCESS', [w.transfer()]); await backgroundTick();
+    expect(await statusOf(s.id)).toBe('SETTLED'); expect(g.__qi_next - Date.now()).toBeLessThan(21_000);
   });
 });
 describe('drafts, listing, evidence and top-ups', () => {
