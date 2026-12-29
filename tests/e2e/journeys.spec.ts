@@ -64,6 +64,9 @@ test('B: supplier opens a link, sees the receipt, downloads it; a seeded payout 
   await page.getByLabel('Receipt ID').fill(r.receipt.receiptId); await page.getByRole('button', { name: 'Verify', exact: true }).click();
   await expect(page.getByTestId('verify-result')).toBeVisible({ timeout: 40_000 }); await expect(page.getByText('Settled. The payout is on')).toHaveCount(0);
   await expect(page.getByTestId('verify-result')).not.toContainText(r.receipt.recipient);
+  await page.route('**/api/supplier', (r) => r.fulfill({ status: 429, json: { error: { code: 'rate_limited', message: 'Too many requests.' } } }));
+  await page.goto('about:blank'); await page.goto(l.path); await expect(page.getByText('Your link may still be fine')).toBeVisible({ timeout: 15_000 });
+  await page.unroute('**/api/supplier'); await page.getByRole('button', { name: 'Try again' }).click(); await expect(page.getByRole('heading', { name: 'You have been paid' })).toBeVisible();
   await page.goto('/s#wrong'); await expect(page.getByText('This invoice link is not valid')).toBeVisible();
 });
 

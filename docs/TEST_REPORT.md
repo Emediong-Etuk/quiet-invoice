@@ -10,7 +10,9 @@
 | End to end, desktop and mobile | 9 of 9 passed | Real browser, server and signatures. Journey A uses **live** NEAR Intents quotes; B and C start from **mocked** settlements |
 | Offered routes | 8 of 8 quoted | **Live** signed confidential quotes, dry run |
 
-Coverage was not measured.
+Coverage was not measured. An earlier end-to-end run failed 1 of 9: a performance script had used up the
+request limit, and the supplier page wrongly said the link was invalid. The page now tells a temporary
+error from an invalid link, and a test covers it.
 
 ## Not proven
 
