@@ -4,20 +4,20 @@ Checked 29 December 2026 against the production API. Rerun the checks with
 `scripts/feasibility` (`npm install && npm run probe`). The probe uses dry quotes
 and an unfunded random wallet, so it moves no funds.
 
-## Status: blocked on a partner key
+## Status: all routes quote; no settlement yet
 
-The confidential route exists in production, but every confidential quote returns
-`401 User authentication is required for confidential intent quotes` without a
-NEAR Intents partner key. **No confidential quote or settlement has been
-completed yet.** Application work waits until one has.
+With a NEAR Intents partner key, production returned signed quotes for every
+confidential route we need. A live quote, signing payload and status lookup were
+also completed with an unfunded wallet. Without a key the same quotes return `401`.
+**No money has moved yet**, so settlement itself is still unproven.
 
 | Question | Answer | Basis |
 | - | - | - |
 | Is BNB Chain a supported source? | Yes | Live `GET /v0/tokens`; live public quote |
 | Is the stablecoin supported? | Yes, USDT and USDC (18 decimals on BNB Chain) | Live `GET /v0/tokens` |
 | Is Base USDC a supported destination? | Yes | Live public quote |
-| Is confidential execution enabled for the route? | Documented, **not confirmed** | Needs a partner key |
-| Can an independent developer get access? | Self-service registration is documented, but NEAR may restrict confidential swaps to approved developers | Terms, section 2.9 |
+| Is confidential execution enabled for the route? | Yes, it quotes; settlement not yet proven | Live dry quotes with a partner key |
+| Can an independent developer get access? | Yes, with a partner key; NEAR may restrict access later | Tested; Terms, section 2.9 |
 | Can settlement be independently verified? | Public legs only (see below) | Documentation |
 
 ## Finding that changes the design
@@ -79,7 +79,25 @@ Observed session lifetime: 15 minutes, refreshable for 7 days.
 
 Older `nep245:v2_1.omni.hot.tg:56_...` IDs for BNB Chain are marked deprecated.
 
+### Observed payment protocol
+
+1. `EXACT_OUTPUT` from a private balance fixes what the supplier receives. A 5 USDC
+   payout on Base quoted about 5.06 USDT at most, including a 1% buffer; the unused
+   part is refunded to the private balance.
+2. `generate-intent` returned one `transfer` for contract `intents.far`, to the
+   quote's deposit address, for exactly `amountIn`. The app checks every field
+   before the wallet is asked to sign.
+3. That signing payload was valid for about three days, longer than the deadline
+   requested. After submission a payment must therefore be treated as possibly
+   live, and never retried, until it settles or is refunded.
+
 ### Recorded responses
+
+[`evidence/feasibility/probe-with-partner-key.json`](../evidence/feasibility/probe-with-partner-key.json)
+holds the successful run. Its `partnerKeySent: false` means only that the script had
+no key: the build environment's proxy added it. In that setup the balance lookup
+returned `401`, although it succeeded without the partner key.
+
 
 [`evidence/feasibility/probe-without-partner-key.json`](../evidence/feasibility/probe-without-partner-key.json)
 holds the probe output, including a signed public quote used as the control.
