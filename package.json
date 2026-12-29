@@ -1,0 +1,50 @@
+{
+  "name": "quietinvoice",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "node scripts/migrate.mjs && next start -H 0.0.0.0",
+    "migrate": "node scripts/migrate.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:security": "vitest run tests/security",
+    "test:e2e": "playwright test --trace off",
+    "verify": "tsx scripts/verify-settlement.ts",
+    "check:routes": "tsx scripts/check-routes.ts"
+  },
+  "dependencies": {
+    "@defuse-protocol/one-click-sdk-typescript": "^0.1.26",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@scure/base": "^2.5.1",
+    "@tanstack/react-query": "^5.109.0",
+    "driver.js": "^1.14.0",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "viem": "^2.58.16",
+    "wagmi": "^3.7.12",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
