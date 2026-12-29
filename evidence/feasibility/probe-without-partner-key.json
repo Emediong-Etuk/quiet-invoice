@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-12-29T21:47:13.778Z",
+  "api": "https://1click.chaindefuser.com",
+  "partnerKeySent": false,
+  "session": {
+    "authenticateStatus": 201,
+    "balancesStatus": 200
+  },
+  "quotes": [
+    {
+      "route": "public BNB USDT -> Base USDC (control)",
+      "status": 201,
+      "mode": "public",
+      "amountIn": "5.0",
+      "amountOut": "4.991776",
+      "minAmountOut": "4941858",
+      "timeEstimateSeconds": 39,
+      "signatureValid": true
+    },
+    {
+      "route": "direct confidential swap, basic",
+      "status": 401,
+      "message": "User authentication is required for confidential intent quotes"
+    },
+    {
+      "route": "direct confidential swap, advanced",
+      "status": 401,
+      "message": "User authentication is required for confidential intent quotes"
+    },
+    {
+      "route": "shield BNB USDT -> own private balance",
+      "status": 401,
+      "message": "User authentication is required for confidential intent quotes"
+    },
+    {
+      "route": "private balance -> supplier on Base",
+      "status": 401,
+      "message": "User authentication is required for confidential intent quotes"
+    },
+    {
+      "route": "private balance -> supplier private balance",
+      "status": 401,
+      "message": "User authentication is required for confidential intent quotes"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "quietinvoice-feasibility",
+  "private": true,
+  "type": "module",
+  "description": "Read-only probe of the live NEAR Intents 1Click API. Dry quotes only; moves no funds.",
+  "scripts": {
+    "probe": "esbuild probe.mjs --bundle --platform=node --format=esm --outfile=dist/probe.mjs --log-level=error --banner:js='import {createRequire} from \"module\";const require=createRequire(import.meta.url);' && node --no-warnings dist/probe.mjs"
+  },
+  "dependencies": {
+    "@defuse-protocol/intents-sdk": "0.99.0",
+    "@defuse-protocol/one-click-sdk-typescript": "0.1.26",
+    "viem": "^2.0.0"
+  },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
