@@ -1,0 +1,16 @@
+/** Invented data for /preview. Never written to the database or mixed with real invoices. */
+import type { AuditDetail } from '@/components/audit-view';
+import type { SupplierInvoice } from '@/components/supplier-view';
+import type { Inv } from '@/components/views';
+import type { ReceiptBody } from './receipt';
+const day = 86400_000, at = (d: number) => new Date(Date.UTC(2027, 0, 4, 10, 30) + d * day).toISOString();
+const inv = (n: number, supplierName: string, status: Inv['status'], amount: number, destination: Inv['destination'] = 'usdc-base'): Inv => {
+  const u = (v: number) => (BigInt(Math.round(v * 100)) * 10n ** (destination.endsWith('bsc') ? 16n : 4n)).toString();
+  return { id: `sample-${n}`, status, reference: `INV-${1040 + n}`, supplierName, supplierAddress: '0x000000000000000000000000000000000000dEaD', source: 'usdt-bsc', destination, amount: u(amount), minimum: u(amount), dueAt: at(n + 3), description: 'Packaging, January order', commitment: 'sample'.padEnd(64, '0'), supplierConfirmedAt: at(-2), createdAt: at(-4), updatedAt: at(0) };
+};
+export const sampleInvoices: Inv[] = [inv(1, 'Northline Packaging', 'OPEN', 1250), inv(2, 'Harbour Freight Co', 'PROCESSING', 3480.5, 'usdc-arbitrum'), inv(3, 'Kestrel Components', 'SETTLED', 8200), inv(4, 'Mori Textiles', 'SETTLED', 640.25, 'usdt-bsc'), inv(5, 'Alder Print', 'EXPIRED', 310), inv(6, 'Tavola Foods', 'REFUNDED', 975)];
+const token = (symbol: string, network: string, chainId: number, contract: string, decimals: number) => ({ symbol, network, chainId, contract, decimals });
+const settled = sampleInvoices[2]!;
+export const sampleReceipt = { receipt: { version: 1, receiptId: 'sample', invoiceId: settled.id, invoiceReference: settled.reference, invoiceCommitment: settled.commitment, status: 'SETTLED', confidentiality: 'advanced', source: token('USDT', 'BNB Chain', 56, '0x55d398326f99059ff775485246999027b3197955', 18), destination: token('USDC', 'Base', 8453, '0x833589fcd6edb6e08f4c7c32d4f71b54bda02913', 6), recipient: settled.supplierAddress, amountPaid: '8217400000000000000000', amountReceived: settled.amount, minimumRequired: settled.minimum, costAboveFaceValue: '17400000000000000000', destinationTxHash: 'none', destinationBlock: '0', protocolDepositAddress: 'none', protocolIntentHash: null, settledAt: at(0), verifiedAt: at(0), verification: { destination: 'Read from the destination chain by RPC', privateLeg: 'Reported by the 1Click API; not publicly verifiable' }, salt: '' } as ReceiptBody, hash: 'sample – not a real fingerprint' };
+export const sampleSupplier: SupplierInvoice = { ...sampleInvoices[0]!, supplierConfirmedAt: null, document: null, settlement: null };
+export const sampleAudit = (level: 'summary' | 'full'): AuditDetail => ({ id: 'sample', level, accessUntil: at(30), reference: settled.reference, status: 'SETTLED', destination: settled.destination, amount: settled.amount, minimum: settled.minimum, dueAt: settled.dueAt, commitment: settled.commitment, settlement: { hash: '', receiptId: '', amountReceived: settled.amount, settledAt: at(0) }, full: level === 'full' ? { supplierName: settled.supplierName, supplierAddress: settled.supplierAddress, source: 'usdt-bsc', description: settled.description, receipt: sampleReceipt, document: null } : null });

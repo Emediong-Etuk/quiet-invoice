@@ -1,0 +1,16 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { Flow } from '@/components/flow';
+import { Redaction } from '@/components/redaction';
+export default function Home() {
+  return <main>
+    <section className="bg-ink text-white"><div className="wrap grid items-center gap-10 py-14 md:grid-cols-[1.15fr_1fr] md:gap-16 md:py-24"><div><h1 className="text-[clamp(2.4rem,5.6vw,4.1rem)]!">Your suppliers get paid. Your business stays private.</h1><p className="mt-6 max-w-lg text-lg text-white/80">Settle cross-chain invoices without exposing your commercial relationships and payment activity to the public.</p><div className="mt-8 flex flex-wrap gap-3"><Link className="btn" href="/invoices/new">Create an invoice</Link><Link className="btn alt" href="/preview">Explore live demo</Link></div></div><Redaction /></div></section>
+    <section className="wrap py-16 md:py-24"><h2 className="max-w-2xl">An ordinary stablecoin payment tells everyone who you buy from</h2><p className="mt-4 max-w-2xl text-lg text-soft">Once someone knows your wallet, they can read your suppliers, your volumes and your payment dates. QuietInvoice breaks the public line between your wallet and each supplier.</p><div className="mt-10"><Flow /></div></section>
+    <section className="bg-panel"><div className="wrap grid gap-14 py-16 md:py-24">{([
+      ['Know the full cost before you sign', 'A live quote shows what leaves your balance and exactly what the supplier receives. Your wallet signs one message for that payment only.', 'shot-pay.png', 'The payment screen with a quote, fees and a countdown'],
+      ['Settled means the money arrived', 'We read the payout from the supplier’s own network before marking an invoice settled. Then both sides get a receipt they can check.', 'shot-receipt.png', 'A payment receipt with a fingerprint'],
+      ['Show an auditor one invoice, not your whole wallet', 'Grant access by wallet address, choose how much they see, and take it back when the audit ends.', 'shot-audit.png', 'An auditor view with the supplier left out'],
+    ] as const).map(([t, d, src, alt], i) => <div key={t} className={`grid items-center gap-7 md:gap-14 ${i % 2 ? 'md:grid-cols-[1.35fr_1fr]' : 'md:grid-cols-[1fr_1.35fr]'}`}><div className={i % 2 ? 'md:order-2' : ''}><h2>{t}</h2><p className="mt-4 text-lg text-soft">{d}</p></div><figure><Image src={`/${src}`} alt={alt} width={1520} height={1000} className="h-auto w-full rounded-xl border border-line" sizes="(max-width: 768px) 100vw, 60vw" /><figcaption className="hint mt-2">Product screen with sample data</figcaption></figure></div>)}</div></section>
+    <section className="wrap grid gap-10 py-16 md:grid-cols-2 md:py-24"><div><h2>Private from the public, not from everyone</h2><p className="mt-4 text-lg text-soft">We would rather you know the limits before you rely on them.</p><Link className="mt-5 inline-block font-semibold text-blue underline" href="/security">Read the full privacy model</Link></div><ul className="divide-y divide-line border-y border-line">{['Adding funds to your private balance is a public transaction.', 'The supplier’s payout shows their address and the amount.', 'The NEAR Intents operator can see payment details.', 'QuietInvoice never holds your funds or your keys.'].map((x) => <li key={x} className="py-4 text-lg">{x}</li>)}</ul></section>
+  </main>;
+}
