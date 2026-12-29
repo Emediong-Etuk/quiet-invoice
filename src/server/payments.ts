@@ -31,10 +31,11 @@ export function paymentView(p: PaymentRow | null) {
 
 /** A payment that once reached the network must be provably idle before another can start. */
 async function assertNoEarlierMovement(invoiceId: string) {
-  const { rows } = await pool().query("SELECT deposit_address FROM payments WHERE invoice_id = $1 AND state = 'abandoned' AND submitted_at IS NOT NULL", [invoiceId]);
-  for (const r of rows) {
-    const s = await deps().oneClick.status(r.deposit_address).catch(upstream);
-    if (s.status !== 'PENDING_DEPOSIT') throw conflict('An earlier payment attempt may still complete. Do not pay again.');
+  const { rows } = await pool().query("SELECT * FROM payments WHERE invoice_id = $1 AND state = 'abandoned' AND submitted_at IS NOT NULL", [invoiceId]);
+  for (const p of rows as PaymentRow[]) {
+    const s = await deps().oneClick.status(p.deposit_address).catch(upstream);
+    const deadForGood = s.status === 'FAILED' && nothingPaid(s) && signatureExpired(p);
+    if (s.status !== 'PENDING_DEPOSIT' && !deadForGood) throw conflict('An earlier payment attempt may still complete. Do not pay again.');
   }
 }
 
@@ -164,12 +165,29 @@ export async function reconcile(invoiceId: string): Promise<void> {
   if (s.status === 'SUCCESS') return void (await settle(p, s));
   const target = PROTOCOL_STATUS[s.status];
   if (!target) return;
+  if (target === 'FAILED' && p.state === 'failed' && nothingPaid(s) && signatureExpired(p)) return reopenFailed(invoiceId, p.id);
   await tx(async (db) => {
     const inv = (await db.query('SELECT * FROM invoices WHERE id = $1 FOR UPDATE', [invoiceId])).rows[0] as InvoiceRow;
     if (inv.status === target || inv.status === 'SETTLED') return;
     try { await setStatus(db, inv, target, 'system'); } catch { return; } // a late or out-of-order report
     if (target === 'REFUNDED') await db.query("UPDATE payments SET state = 'refunded', note = $2 WHERE id = $1", [p.id, 'Returned to your private balance']);
     if (target === 'FAILED') await db.query("UPDATE payments SET state = 'failed', note = $2 WHERE id = $1", [p.id, 'NEAR Intents reported a failure. We keep checking.']);
+  });
+}
+
+// `depositedAmount` is ignored on purpose: the live API reports it even when the signer had no balance.
+const nothingPaid = (s: ExecutionStatus) => !s.swapDetails.destinationChainTxHashes?.length && !s.swapDetails.intentHashes?.length && !s.swapDetails.amountIn;
+/** Once the signed message expires it can no longer execute, so paying again cannot pay twice. An hour covers clock skew. */
+function signatureExpired(p: PaymentRow) {
+  const deadline = Date.parse((JSON.parse(readQuote(p).payload ?? '{}') as { deadline?: string }).deadline ?? '');
+  return Number.isFinite(deadline) && Date.now() > deadline + 3600_000;
+}
+async function reopenFailed(invoiceId: string, paymentId: string) {
+  await tx(async (db) => {
+    const { rowCount } = await db.query("UPDATE payments SET state = 'abandoned', note = 'Failed; signature expired' WHERE id = $1 AND state = 'failed'", [paymentId]);
+    if (!rowCount) return;
+    await db.query("UPDATE invoices SET status = 'OPEN', updated_at = now() WHERE id = $1 AND status = 'FAILED'", [invoiceId]);
+    await logEvent(db, invoiceId, 'system', 'reopened');
   });
 }
 

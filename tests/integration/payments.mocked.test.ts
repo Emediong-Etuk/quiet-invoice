@@ -1,5 +1,5 @@
 /** MOCKED NEAR Intents and chain reads, real PostgreSQL. See tests/helpers.ts. */
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ASSETS } from '@/lib/assets';
 import { checkReceiptFile } from '@/lib/receipt';
 import { pool } from '@/server/db';
@@ -12,6 +12,7 @@ import { check, hash, invoice, mockWorld, statusOf, toAuthorizing, toSubmitted, 
 
 let w: ReturnType<typeof mockWorld>;
 beforeEach(() => { w = mockWorld(); });
+afterEach(() => { vi.useRealTimers(); });
 
 describe('settlement', () => {
   it('settles only after the payout is on the destination chain', async () => {
@@ -54,6 +55,15 @@ describe('settlement', () => {
     const s = await toSubmitted(); w.report(s.deposit, 'FAILED'); expect(await check(s.id)).toBe('FAILED');
     await expect(requestQuote(s.me.address, s.id, crypto.randomUUID())).rejects.toThrow();
     w.report(s.deposit, 'SUCCESS', [w.transfer()]); expect(await check(s.id)).toBe('SETTLED');
+  });
+  it('reopens a failed payment only after its signature has expired and nothing was paid', async () => {
+    const past = (h: number) => (p: Record<string, unknown>) => ({ ...p, deadline: new Date(Date.now() + h * 3600_000).toISOString() });
+    w.mutatePayload = past(1); const s = await toSubmitted(); w.report(s.deposit, 'FAILED'); await check(s.id); expect(await check(s.id)).toBe('FAILED');
+    vi.useFakeTimers({ now: Date.now() + 90 * 60_000, toFake: ['Date'] }); expect(await check(s.id)).toBe('FAILED');
+    vi.setSystemTime(Date.now() + 60 * 60_000);
+    w.report(s.deposit, 'FAILED', [hash()]); expect(await check(s.id)).toBe('FAILED');
+    w.report(s.deposit, 'FAILED'); w.statuses.get(s.deposit)!.swapDetails.amountIn = null; expect(await check(s.id)).toBe('OPEN');
+    expect(await requestQuote(s.me.address, s.id, crypto.randomUUID())).toBeTruthy();
   });
   it('records a refund, never a settlement, then allows a new payment', async () => {
     const s = await toSubmitted(); w.report(s.deposit, 'INCOMPLETE_DEPOSIT'); expect(await check(s.id)).toBe('REFUND_PENDING');
