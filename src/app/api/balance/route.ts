@@ -13,12 +13,15 @@ const pick = (all: { tokenId: string; available: string }[]) =>
   SOURCE_KEYS.map((key) => ({ asset: key, available: all.find((b) => b.tokenId === ASSETS[key].assetId || b.tokenId.endsWith(`:${ASSETS[key].assetId}`))?.available ?? '0' }));
 const load = (token: string) => deps().oneClick.balances(token).then((r) => pick(r.balances));
 
+const unreadable = () => new AppError(502, 'upstream', 'Your private balance could not be read. Try again.');
+const proof = async (me: string) => ownershipPayload(me, await deps().salt().catch(() => { throw unreadable(); }));
+
 export const GET = route(async () => {
   const me = await requireAddress(), jar = await cookies(), [owner, token] = (jar.get(balanceCookie())?.value ?? '').split('|');
-  if (!token || owner !== me) return { locked: true, payload: ownershipPayload(me) };
+  if (!token || owner !== me) return { locked: true, payload: await proof(me) };
   try { return { locked: false, balances: await load(token) }; } catch (e) {
-    if (e instanceof OneClickError && e.status === 401) return { locked: true, payload: ownershipPayload(me) };
-    throw new AppError(502, 'upstream', 'Your private balance could not be read. Try again.');
+    if (e instanceof OneClickError && e.status === 401) return { locked: true, payload: await proof(me) };
+    throw unreadable();
   }
 });
 export const POST = route(async (req) => {
@@ -30,5 +33,9 @@ export const POST = route(async (req) => {
     const s = await deps().oneClick.authenticate(payload, encodeErc191Signature(signature));
     (await cookies()).set(balanceCookie(), `${me}|${s.accessToken}`, { ...balanceCookieOpts(), maxAge: Math.max(60, s.expiresIn - 30) });
     return { locked: false, balances: await load(s.accessToken) };
-  } catch { throw new AppError(502, 'upstream', 'Your private balance could not be read. Try again.'); }
+  } catch (e) {
+    // Which step failed, never what it said.
+    console.error(JSON.stringify({ level: 'error', type: 'balance', status: e instanceof OneClickError ? e.status : undefined }));
+    throw unreadable();
+  }
 }, { limit: 15 });

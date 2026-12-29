@@ -24,7 +24,7 @@ Migrations run on every start, under a lock. The public address is read from Ren
 | `DATA_KEY` | Yes | 32 bytes, hex or base64; encrypts invoices |
 | `APP_ORIGIN` | Outside Render | Public address, used for sign-in and same-origin checks |
 | `ONE_CLICK_API_KEY` | For payments | Confidential quotes; server only |
-| `RPC_BSC`, `RPC_BASE`, `RPC_ARBITRUM` | No | Other chain nodes. Public defaults are rate limited |
+| `RPC_BSC`, `RPC_BASE`, `RPC_ARBITRUM`, `RPC_NEAR` | No | Other chain nodes. Public defaults are rate limited |
 
 ## Operations
 

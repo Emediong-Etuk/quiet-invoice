@@ -63,8 +63,21 @@ function chain(key: ChainKey): PublicClient {
   }
   return c;
 }
-export interface Deps { oneClick: typeof oneClick; chain: (k: ChainKey) => PublicClient; verifySignature: (r: QuoteResponse) => boolean }
-const live: Deps = { oneClick, chain, verifySignature: (r) => verifyQuoteSignature(r as never) };
+let salt: { value: string; until: number } | undefined;
+/** Current nonce salt of the intents.near contract. It rotates, and proofs made with an old one are refused. */
+async function readSalt(): Promise<string> {
+  if (salt && salt.until > Date.now()) return salt.value;
+  const res = await fetch(config().RPC_NEAR, {
+    method: 'POST', cache: 'no-store', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(10_000),
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'query', params: { request_type: 'call_function', finality: 'final', account_id: 'intents.near', method_name: 'current_salt', args_base64: 'e30=' } }),
+  });
+  const value = JSON.parse(Buffer.from(((await res.json()) as { result: { result: number[] } }).result.result).toString()) as string;
+  if (!/^[0-9a-f]{8}$/.test(value)) throw new Error('Unexpected salt');
+  salt = { value, until: Date.now() + 60_000 };
+  return value;
+}
+export interface Deps { salt: () => Promise<string>; oneClick: typeof oneClick; chain: (k: ChainKey) => PublicClient; verifySignature: (r: QuoteResponse) => boolean }
+const live: Deps = { salt: readSalt, oneClick, chain, verifySignature: (r) => verifyQuoteSignature(r as never) };
 let current = live;
 export const deps = () => current;
 /** Tests only. Refuses to run in a production build. */

@@ -78,8 +78,8 @@ describe('signing payload checks', () => {
     expect(() => encodeErc191Signature('0x1234')).toThrow();
   });
   it('builds an ownership proof that cannot move tokens', () => {
-    const p = JSON.parse(ownershipPayload('0xAB')), n = base64.decode(p.nonce);
-    expect(p.intents).toEqual([]); expect(p.signer_id).toBe('0xab'); expect(n.length).toBe(32); expect([...n.slice(0, 9)]).toEqual([0x56, 0x28, 0xf6, 0xc6, 0, 0xe1, 0x10, 0xf3, 0x17]);
+    const p = JSON.parse(ownershipPayload('0xAB', '252812b3')), n = base64.decode(p.nonce);
+    expect(p.intents).toEqual([]); expect(p.signer_id).toBe('0xab'); expect(n.length).toBe(32); expect([...n.slice(0, 9)]).toEqual([0x56, 0x28, 0xf6, 0xc6, 0, 0x25, 0x28, 0x12, 0xb3]); expect(() => ownershipPayload('0xAB', 'zz')).toThrow();
   });
 });
 describe('receipts', () => {

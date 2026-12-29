@@ -10,6 +10,7 @@ const schema = z.object({
   APP_ORIGIN: z.url().transform((u) => new URL(u).origin),
   ONE_CLICK_API_KEY: z.string().default(''),
   RPC_BSC: z.url().default('https://bsc-dataseed.bnbchain.org'),
+  RPC_NEAR: z.url().default('https://rpc.mainnet.near.org'),
   RPC_BASE: z.url().default('https://mainnet.base.org'),
   RPC_ARBITRUM: z.url().default('https://arb1.arbitrum.io/rpc'),
 });

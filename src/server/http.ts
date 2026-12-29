@@ -14,7 +14,13 @@ export function rateLimit(key: string, limit: number, windowMs = 60_000) {
   if (++b.n > limit) throw new AppError(429, 'rate_limited', 'Too many requests. Try again in a minute.');
 }
 // The hosting proxy appends the address it saw, so the last entry is the one a client cannot forge.
-export const clientIp = (req: NextRequest) => req.headers.get('x-forwarded-for')?.split(',').at(-1)?.trim() || 'local';
+// Render sits behind Cloudflare, which sets cf-connecting-ip itself and refuses requests that try to supply it.
+export function clientIp(req: NextRequest) {
+  const hops = req.headers.get('x-forwarded-for')?.split(',').map((h) => h.trim()) ?? [], cf = process.env.RENDER ? req.headers.get('cf-connecting-ip') : null;
+  if (process.env.RENDER && !logged) { logged = true; console.log(JSON.stringify({ level: 'info', type: 'proxy_shape', hops: hops.length, cf: Boolean(cf), cfIsLast: cf === hops.at(-1), cfIsFirst: cf === hops[0] })); }
+  return cf || hops.at(-1) || 'local';
+}
+let logged = false;
 
 type Handler<P> = (req: NextRequest, params: P) => Promise<unknown>;
 export function route<P = Record<string, never>>(fn: Handler<P>, opts: { limit?: number } = {}) {

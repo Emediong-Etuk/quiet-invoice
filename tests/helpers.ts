@@ -37,6 +37,7 @@ export function mockWorld() {
   };
   const quotes = new Map<string, QuoteResponse>();
   const d: Partial<Deps> = {
+    salt: async () => '252812b3',
     verifySignature: () => w.signatureOk,
     chain: () => ({
       getTransactionReceipt: async ({ hash: h }: { hash: string }) => { const r = receipts.get(h); if (!r) throw new Error('not found'); return r; },

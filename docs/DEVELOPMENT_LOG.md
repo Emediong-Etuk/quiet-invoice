@@ -10,5 +10,7 @@
 - Live test: NEAR Intents accepted a payment signed by an empty wallet, then failed it. Added a balance
   check, and reopening after the signature expires.
 - The verification script accepted a receipt built around a stranger's transfer. It now requires issuance.
+- The first hosted test found that private balances could not be read: a hardcoded contract salt had rotated. It is
+  now read live.
 - Left out: paying a supplier's private balance (no public evidence of payment), WalletConnect (needs a
   third-party relay and project ID), and a custom contract (no need).
