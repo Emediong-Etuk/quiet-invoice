@@ -1,14 +1,14 @@
 
 Running 8 tests using 2 workers
 
-  ✓  1 [desktop] › tests/e2e/public.spec.ts:3:1 › every page loads without errors or sideways scrolling (16.1s)
-  ✓  2 [desktop] › tests/e2e/hosted.spec.ts:10:1 › hosted: sign in, create, quote, read private balance, refuse an unfunded payment, cancel (17.3s)
-  ✓  3 [desktop] › tests/e2e/public.spec.ts:8:1 › the tour runs all ten steps, goes back, exits and restarts (3.5s)
-  ✓  5 [desktop] › tests/e2e/public.spec.ts:19:1 › security headers are set (310ms)
-Leaves your wallet | 6 USDT | Added to your private balance | about 6 USDT | Network | BNB Chain | Deposit address | 0x5c7636Ccb9317A9879CA43A8036c1fD1C0a75DD2 | Gas | Paid in BNB, shown by your wallet | Fee if it is returned | 0.01 USDT
-  ✓  4 [desktop] › tests/e2e/hosted.spec.ts:23:1 › hosted: a top-up asks the wallet for exactly one USDT transfer to the quoted address, and declining is safe (3.3s)
-  ✓  6 [mobile] › tests/e2e/public.spec.ts:3:1 › every page loads without errors or sideways scrolling (7.4s)
-  ✓  7 [mobile] › tests/e2e/public.spec.ts:8:1 › the tour runs all ten steps, goes back, exits and restarts (3.0s)
-  ✓  8 [mobile] › tests/e2e/public.spec.ts:19:1 › security headers are set (245ms)
+  ✓  1 [desktop] › tests/e2e/public.spec.ts:3:1 › every page loads without errors or sideways scrolling (13.3s)
+  ✓  2 [desktop] › tests/e2e/hosted.spec.ts:10:1 › hosted: sign in, create, quote, read private balance, refuse an unfunded payment, cancel (16.8s)
+Leaves your wallet | 6 USDT | Added to your private balance | about 6 USDT | Network | BNB Chain | Deposit address | 0x76C5492d3cf7dC8d714Cfd300182538Db32E740E | Gas | Paid in BNB, shown by your wallet | Fee if it is returned | 0.01 USDT
+  ✓  4 [desktop] › tests/e2e/hosted.spec.ts:23:1 › hosted: a top-up asks the wallet for exactly one USDT transfer to the quoted address, and declining is safe (2.8s)
+  ✓  3 [desktop] › tests/e2e/public.spec.ts:8:1 › the tour runs all ten steps, goes back, exits and restarts (7.0s)
+  ✓  6 [desktop] › tests/e2e/public.spec.ts:19:1 › security headers are set (286ms)
+  ✓  5 [mobile] › tests/e2e/public.spec.ts:3:1 › every page loads without errors or sideways scrolling (7.1s)
+  ✓  7 [mobile] › tests/e2e/public.spec.ts:8:1 › the tour runs all ten steps, goes back, exits and restarts (3.1s)
+  ✓  8 [mobile] › tests/e2e/public.spec.ts:19:1 › security headers are set (281ms)
 
-  8 passed (31.9s)
+  8 passed (31.5s)
