@@ -6,7 +6,7 @@
 | - | - | - |
 | Unit | 69 of 69 passed | Pure functions, no mocks |
 | Integration | 27 of 27 passed | Real PostgreSQL. **NEAR Intents and chain reads are mocked** |
-| Security | 23 of 23 passed | Real PostgreSQL and request handling. **NEAR Intents and chain reads are mocked** |
+| Security | 24 of 24 passed | Real PostgreSQL and request handling. **NEAR Intents and chain reads are mocked** |
 | End to end, desktop and mobile | 9 of 9 passed | Real browser, server and signatures. Journey A uses **live** NEAR Intents quotes; B and C start from **mocked** settlements |
 | Hosted app | 8 of 8 passed | The deployed site: live quote, live private balance (empty), and the exact top-up transaction, which the test wallet declines. The wallet's public balance is **mocked** in the top-up test |
 | Offered routes | 8 of 8 quoted | **Live** signed confidential quotes, dry run |

@@ -12,5 +12,7 @@
 - The verification script accepted a receipt built around a stranger's transfer. It now requires issuance.
 - The first hosted test found that private balances could not be read: a hardcoded contract salt had rotated. It is
   now read live.
+- A browser test that failed on one run exposed the shared request counter. An earlier commit recorded that failing run; the
+  fix and a passing run followed.
 - Left out: paying a supplier's private balance (no public evidence of payment), WalletConnect (needs a
   third-party relay and project ID), and a custom contract (no need).

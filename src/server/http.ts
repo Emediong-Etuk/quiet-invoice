@@ -19,13 +19,17 @@ export function clientIp(req: NextRequest) {
   const hops = req.headers.get('x-forwarded-for')?.split(',').map((h) => h.trim()) ?? [], cf = process.env.RENDER ? req.headers.get('cf-connecting-ip') : null;
   return cf || hops.at(-1) || 'local';
 }
+/** Each kind of write has its own counter: `/api/invoices/<id>/quote` counts as `invoices/quote`. IDs are left out. */
+export const action = (path: string) => { const [, , group, , name] = path.split('/'); return `${group}/${name ?? ''}`; };
 type Handler<P> = (req: NextRequest, params: P) => Promise<unknown>;
 export function route<P = Record<string, never>>(fn: Handler<P>, opts: { limit?: number } = {}) {
   return async (req: NextRequest, ctx: { params: Promise<P> }) => {
     try {
       const write = !['GET', 'HEAD'].includes(req.method);
       if (write && req.headers.get('origin') !== config().APP_ORIGIN) throw new AppError(403, 'bad_origin', 'Request blocked');
-      rateLimit(`${hashToken(clientIp(req))}:${write ? 'w' : 'r'}:${write ? req.nextUrl.pathname.split('/')[2] : ''}`, opts.limit ?? (write ? 40 : 300));
+      const limit = opts.limit ?? (write ? 40 : 300);
+      // The limit is part of the key, so a strict route never counts requests made to a looser one.
+      rateLimit(`${hashToken(clientIp(req))}:${write ? `w:${action(req.nextUrl.pathname)}` : 'r'}:${limit}`, limit);
       const out = await fn(req, await ctx.params);
       if (out instanceof Response) return out;
       return NextResponse.json(out ?? { ok: true }, { headers: { 'cache-control': 'no-store' } });

@@ -116,6 +116,13 @@ describe('request handling', () => {
     expect((await h(post({ origin: 'https://evil.example' }), ctx)).status).toBe(403); expect((await h(post({}), ctx)).status).toBe(403); expect((await h(post({ origin: 'http://localhost:3000' }), ctx)).status).toBe(200);
   });
   it('rejects oversized and invalid JSON', async () => { const o = { origin: 'http://localhost:3000' }; expect((await h(post(o, 'x'.repeat(60)), ctx)).status).toBe(413); expect((await h(post(o, '{'), ctx)).status).toBe(400); });
+  it('counts each kind of request separately, whatever the invoice', async () => {
+    const ip = '203.0.113.77', to = (h: (r: NextRequest, c: { params: Promise<Record<string, never>> }) => Promise<Response>, path: string, method = 'POST') => h(new NextRequest(`http://localhost:3000${path}`, { method, headers: { origin: process.env.APP_ORIGIN ?? 'http://localhost:3000', 'x-forwarded-for': ip } }), { params: Promise.resolve({}) }).then((r) => r.status);
+    const strict = route(async () => ({}), { limit: 2 }), loose = route(async () => ({}));
+    for (let i = 0; i < 5; i++) { expect(await to(loose, `/api/invoices/inv_${i}/quote`)).toBe(200); expect(await to(loose, '/api/invoices/x', 'GET')).toBe(200); }
+    expect([await to(strict, '/api/invoices/a/document'), await to(strict, '/api/invoices/b/document'), await to(strict, '/api/invoices/c/document')]).toEqual([200, 200, 429]);
+    expect([await to(strict, '/api/verify/a', 'GET'), await to(strict, '/api/verify/b', 'GET'), await to(strict, '/api/verify/c', 'GET')]).toEqual([200, 200, 429]);
+  });
   it('rate limits by the address the proxy saw', async () => {
     const l = route(async () => 1, { limit: 2 }), hit = (spoof: string) => l(post({ origin: 'http://localhost:3000', 'x-forwarded-for': `${spoof}, 9.9.9.9` }), ctx);
     expect([(await hit('1')).status, (await hit('2')).status, (await hit('3')).status]).toEqual([200, 200, 429]);

@@ -11,6 +11,7 @@ Self-review, 29 December 2026. Not an independent audit. Threats are in
 | High | The verification script reported SUCCESS for a home-made receipt built around a stranger's real transfer | SUCCESS now also needs the app to confirm it issued the receipt; otherwise the result is INCONCLUSIVE |
 | Medium | The ownership proof for private balances used a contract salt copied from documentation. The salt had rotated, so no balance could be read. No funds were at risk | The salt is read from the contract |
 | Medium | Rate limits used the last forwarded address, which on Render is an internal proxy, so all visitors shared one limit | Uses the visitor address set by Cloudflare, which rejects forged values |
+| Medium | Every write to invoices shared one request counter, so about ten quick actions of any kind blocked document uploads | Each kind of request has its own counter, with a test |
 | Medium | A dropped database connection could crash the server and print connection details to the log | Connection errors are handled and logged by type only |
 
 ## Checks in the test suite

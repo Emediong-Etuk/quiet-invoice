@@ -39,6 +39,7 @@ test('A: business creates an invoice, gets a live confidential quote, and an unf
   await expect(page.getByText(/up to 5\.\d+ USDT/)).toBeVisible();
   // Balance lookups are answered here with an error: the build container's proxy breaks them. The app must warn, then allow.
   await expect(page.getByRole('button', { name: /Sign and pay/ })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Show private balance' })).toBeVisible({ timeout: 20_000 }); // the first lookup has finished
   await page.route('**/api/balance', (r) => r.fulfill({ status: 502, json: { error: { code: 'upstream', message: 'mocked outage' } } }));
   await page.evaluate(() => window.dispatchEvent(new Event('visibilitychange')));
   await expect(page.getByText(/could not read your private balance/)).toBeVisible({ timeout: 15_000 });
