@@ -1,15 +1,42 @@
 
 Running 9 tests using 2 workers
 
-  ✓  1 [desktop] › tests/e2e/public.spec.ts:3:1 › every page loads without errors or sideways scrolling (2.1s)
-  ✓  3 [desktop] › tests/e2e/public.spec.ts:8:1 › the tour runs all ten steps, goes back, exits and restarts (2.1s)
-  ✓  4 [desktop] › tests/e2e/public.spec.ts:19:1 › security headers are set (24ms)
-  ✓  5 [mobile] › tests/e2e/public.spec.ts:3:1 › every page loads without errors or sideways scrolling (1.1s)
-  ✓  6 [mobile] › tests/e2e/public.spec.ts:8:1 › the tour runs all ten steps, goes back, exits and restarts (2.1s)
-  ✓  7 [mobile] › tests/e2e/public.spec.ts:19:1 › security headers are set (24ms)
-after unfunded submission: Submitted | [ '' ]
-  ✓  2 [desktop] › tests/e2e/journeys.spec.ts:15:1 › A: business creates an invoice, gets a live confidential quote, and an unfunded payment never settles (8.6s)
-  ✓  8 [desktop] › tests/e2e/journeys.spec.ts:55:1 › B: supplier opens a link, sees the receipt, downloads it; a seeded payout fails the live check (4.3s)
+  ✓  1 [desktop] › tests/e2e/public.spec.ts:3:1 › every page loads without errors or sideways scrolling (2.2s)
+  ✓  3 [desktop] › tests/e2e/public.spec.ts:8:1 › the tour runs all ten steps, goes back, exits and restarts (2.5s)
+  ✓  4 [desktop] › tests/e2e/public.spec.ts:19:1 › security headers are set (26ms)
+  ✓  5 [mobile] › tests/e2e/public.spec.ts:3:1 › every page loads without errors or sideways scrolling (1.6s)
+  ✓  6 [mobile] › tests/e2e/public.spec.ts:8:1 › the tour runs all ten steps, goes back, exits and restarts (2.2s)
+  ✓  7 [mobile] › tests/e2e/public.spec.ts:19:1 › security headers are set (25ms)
+  ✘  2 [desktop] › tests/e2e/journeys.spec.ts:15:1 › A: business creates an invoice, gets a live confidential quote, and an unfunded payment never settles (18.0s)
+  ✓  8 [desktop] › tests/e2e/journeys.spec.ts:55:1 › B: supplier opens a link, sees the receipt, downloads it; a seeded payout fails the live check (4.5s)
   ✓  9 [desktop] › tests/e2e/journeys.spec.ts:73:1 › C: auditor sees only the granted invoice until access is revoked (1.3s)
 
-  9 passed (15.3s)
+
+  1) [desktop] › tests/e2e/journeys.spec.ts:15:1 › A: business creates an invoice, gets a live confidential quote, and an unfunded payment never settles 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/could not read your private balance/)
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/could not read your private balance/) with timeout 15000ms
+      - waiting for getByText(/could not read your private balance/)
+
+
+      42 |   await page.route('**/api/balance', (r) => r.fulfill({ status: 502, json: { error: { code: 'upstream', message: 'mocked outage' } } }));
+      43 |   await page.evaluate(() => window.dispatchEvent(new Event('visibilitychange')));
+    > 44 |   await expect(page.getByText(/could not read your private balance/)).toBeVisible({ timeout: 15_000 });
+         |                                                                       ^
+      45 |   const before = signed.length;
+      46 |   await page.getByRole('button', { name: /Sign and pay 5 USDC/ }).click();
+      47 |   await expect.poll(() => signed.length, { timeout: 30_000 }).toBe(before + 1);
+        at /home/user/quiet-invoice/tests/e2e/journeys.spec.ts:44:71
+
+    Error Context: test-results/journeys-A-business-create-0150c-unded-payment-never-settles-desktop/error-context.md
+
+  1 failed
+    [desktop] › tests/e2e/journeys.spec.ts:15:1 › A: business creates an invoice, gets a live confidential quote, and an unfunded payment never settles 
+  8 passed (26.0s)
