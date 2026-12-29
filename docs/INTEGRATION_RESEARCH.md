@@ -4,7 +4,7 @@ Checked 29 December 2026 against the production API. Rerun the checks with
 `scripts/feasibility` (`npm install && npm run probe`). The probe uses dry quotes
 and an unfunded random wallet, so it moves no funds.
 
-## Status: all routes quote; no settlement yet
+## Status: all eight offered routes quote; no settlement yet
 
 With a NEAR Intents partner key, production returned signed quotes for every
 confidential route we need. A live quote, signing payload and status lookup were
@@ -90,6 +90,10 @@ Older `nep245:v2_1.omni.hot.tg:56_...` IDs for BNB Chain are marked deprecated.
 3. That signing payload was valid for about three days, longer than the deadline
    requested. After submission a payment must therefore be treated as possibly
    live, and never retried, until it settles or is refunded.
+4. An intent signed by an **empty** balance is accepted (`201`), reported as `PROCESSING` with a
+   `depositedAmount`, and turns `FAILED` after about 30 seconds. That field is not proof of a deposit.
+
+All eight routes the app offers were quoted: [`app-routes.json`](../evidence/feasibility/app-routes.json).
 
 ### Recorded responses
 

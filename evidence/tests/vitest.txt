@@ -1,0 +1,126 @@
+
+ RUN  v5.1.2 .
+
+ ✓ tests/unit/core.test.ts > amounts > parses exactly at any precision 2ms
+ ✓ tests/unit/core.test.ts > amounts > rejects "" 1ms
+ ✓ tests/unit/core.test.ts > amounts > rejects "-1" 0ms
+ ✓ tests/unit/core.test.ts > amounts > rejects "1e5" 0ms
+ ✓ tests/unit/core.test.ts > amounts > rejects "1,000" 0ms
+ ✓ tests/unit/core.test.ts > amounts > rejects ".5" 0ms
+ ✓ tests/unit/core.test.ts > amounts > rejects "1." 0ms
+ ✓ tests/unit/core.test.ts > amounts > rejects "0x10" 0ms
+ ✓ tests/unit/core.test.ts > amounts > rejects "NaN" 0ms
+ ✓ tests/unit/core.test.ts > amounts > rejects "1.0000001" 0ms
+ ✓ tests/unit/core.test.ts > amounts > rejects " " 0ms
+ ✓ tests/unit/core.test.ts > amounts > formats without rounding up 0ms
+ ✓ tests/unit/core.test.ts > amounts > rescales up and computes cost across decimals 0ms
+ ✓ tests/unit/core.test.ts > invoice validation > accepts a valid invoice 5ms
+ ✓ tests/unit/core.test.ts > invoice validation > rejects bad address 1ms
+ ✓ tests/unit/core.test.ts > invoice validation > rejects bad checksum 1ms
+ ✓ tests/unit/core.test.ts > invoice validation > rejects zero amount 0ms
+ ✓ tests/unit/core.test.ts > invoice validation > rejects minimum above amount 0ms
+ ✓ tests/unit/core.test.ts > invoice validation > rejects past deadline 0ms
+ ✓ tests/unit/core.test.ts > invoice validation > rejects unknown asset 0ms
+ ✓ tests/unit/core.test.ts > invoice validation > rejects no reference 0ms
+ ✓ tests/unit/core.test.ts > invoice validation > rejects too precise 0ms
+ ✓ tests/unit/core.test.ts > state machine > never settles without evidence, from any state 1ms
+ ✓ tests/unit/core.test.ts > state machine > settles in-flight payments with evidence 0ms
+ ✓ tests/unit/core.test.ts > state machine > DRAFT cannot become settled at all 0ms
+ ✓ tests/unit/core.test.ts > state machine > OPEN cannot become settled at all 0ms
+ ✓ tests/unit/core.test.ts > state machine > QUOTED cannot become settled at all 0ms
+ ✓ tests/unit/core.test.ts > state machine > AWAITING_AUTHORIZATION cannot become settled at all 0ms
+ ✓ tests/unit/core.test.ts > state machine > EXPIRED cannot become settled at all 0ms
+ ✓ tests/unit/core.test.ts > state machine > REFUNDED cannot become settled at all 0ms
+ ✓ tests/unit/core.test.ts > state machine > CANCELLED cannot become settled at all 0ms
+ ✓ tests/unit/core.test.ts > state machine > cannot cancel, edit or reopen money in flight 0ms
+ ✓ tests/unit/core.test.ts > state machine > treats settled and cancelled as final 0ms
+ ✓ tests/unit/core.test.ts > quote checks > accepts a matching confidential quote 0ms
+ ✓ tests/unit/core.test.ts > quote checks > refuses public mode 0ms
+ ✓ tests/unit/core.test.ts > quote checks > refuses missing mode 0ms
+ ✓ tests/unit/core.test.ts > quote checks > refuses weaker mode 0ms
+ ✓ tests/unit/core.test.ts > quote checks > refuses swapped recipient 0ms
+ ✓ tests/unit/core.test.ts > quote checks > refuses wrong asset 0ms
+ ✓ tests/unit/core.test.ts > quote checks > refuses below minimum 0ms
+ ✓ tests/unit/core.test.ts > quote checks > refuses expired 0ms
+ ✓ tests/unit/core.test.ts > quote checks > refuses no address 0ms
+ ✓ tests/unit/core.test.ts > quote checks > refuses memo 0ms
+ ✓ tests/unit/core.test.ts > quote checks > refuses non-numeric 0ms
+ ✓ tests/unit/core.test.ts > quote checks > refuses a bad signature 0ms
+ ✓ tests/unit/core.test.ts > quote checks > refuses an empty response 0ms
+ ✓ tests/unit/core.test.ts > signing payload checks > accepts the exact payment 2ms
+ ✓ tests/unit/core.test.ts > signing payload checks > refuses other receiver 0ms
+ ✓ tests/unit/core.test.ts > signing payload checks > refuses other amount 0ms
+ ✓ tests/unit/core.test.ts > signing payload checks > refuses other asset 0ms
+ ✓ tests/unit/core.test.ts > signing payload checks > refuses second token 0ms
+ ✓ tests/unit/core.test.ts > signing payload checks > refuses other intent 1ms
+ ✓ tests/unit/core.test.ts > signing payload checks > refuses two intents 0ms
+ ✓ tests/unit/core.test.ts > signing payload checks > refuses no intents 0ms
+ ✓ tests/unit/core.test.ts > signing payload checks > refuses other contract 0ms
+ ✓ tests/unit/core.test.ts > signing payload checks > refuses other signer 0ms
+ ✓ tests/unit/core.test.ts > signing payload checks > refuses expired 0ms
+ ✓ tests/unit/core.test.ts > signing payload checks > refuses extra field 0ms
+ ✓ tests/unit/core.test.ts > signing payload checks > refuses hidden memo 0ms
+ ✓ tests/unit/core.test.ts > signing payload checks > refuses not JSON 0ms
+ ✓ tests/unit/core.test.ts > signing payload checks > encodes signatures with a 0/1 recovery byte 48ms
+ ✓ tests/unit/core.test.ts > signing payload checks > builds an ownership proof that cannot move tokens 1ms
+ ✓ tests/unit/core.test.ts > receipts > ignores key order 5ms
+ ✓ tests/unit/core.test.ts > receipts > accepts an untouched receipt 4ms
+ ✓ tests/unit/core.test.ts > receipts > detects a changed amountReceived 1ms
+ ✓ tests/unit/core.test.ts > receipts > detects a changed recipient 0ms
+ ✓ tests/unit/core.test.ts > receipts > detects a changed destinationTxHash 0ms
+ ✓ tests/unit/core.test.ts > receipts > detects a changed invoiceReference 0ms
+ ✓ tests/unit/core.test.ts > receipts > rejects junk 0ms
+ ✓ tests/security/security.mocked.test.ts > sign-in > works once per challenge 81ms
+ ✓ tests/integration/payments.mocked.test.ts > settlement > settles only after the payout is on the destination chain 161ms
+ ✓ tests/security/security.mocked.test.ts > sign-in > rejects another wallet, junk and expired challenges 37ms
+ ✓ tests/security/security.mocked.test.ts > sign-in > stores only a hash of the session token and honours expiry 22ms
+ ✓ tests/security/security.mocked.test.ts > access control > hides every business action from other wallets 55ms
+ ✓ tests/security/security.mocked.test.ts > access control > limits supplier links to one invoice, and to their lifetime 21ms
+ ✓ tests/integration/payments.mocked.test.ts > settlement > does not settle on another recipient, even if the API says success 46ms
+ ✓ tests/integration/payments.mocked.test.ts > settlement > does not settle on another token, even if the API says success 31ms
+ ✓ tests/integration/payments.mocked.test.ts > settlement > does not settle on too little, even if the API says success 28ms
+ ✓ tests/security/security.mocked.test.ts > access control > voids a supplier confirmation when terms change 21ms
+ ✓ tests/security/security.mocked.test.ts > access control > gives an auditor only the invoice and level granted 160ms
+ ✓ tests/integration/payments.mocked.test.ts > settlement > does not settle on a reverted transaction, even if the API says success 67ms
+ ✓ tests/integration/payments.mocked.test.ts > settlement > does not settle on too few confirmations, even if the API says success 75ms
+ ✓ tests/integration/payments.mocked.test.ts > settlement > does not accept an older payment as evidence 21ms
+ ✓ tests/security/security.mocked.test.ts > access control > expires grants 36ms
+ ✓ tests/security/security.mocked.test.ts > payment manipulation > refuses a quote with public fallback 6ms
+ ✓ tests/security/security.mocked.test.ts > payment manipulation > refuses a quote with substituted recipient 7ms
+ ✓ tests/security/security.mocked.test.ts > payment manipulation > refuses a quote with reduced output 7ms
+ ✓ tests/security/security.mocked.test.ts > payment manipulation > refuses a quote with malformed body 6ms
+ ✓ tests/security/security.mocked.test.ts > payment manipulation > refuses an unsigned quote 7ms
+ ✓ tests/security/security.mocked.test.ts > payment manipulation > never shows a tampered payload for signing 15ms
+ ✓ tests/security/security.mocked.test.ts > payment manipulation > refuses signatures from another wallet or over other text 38ms
+ ✓ tests/security/security.mocked.test.ts > stored data and input > keeps commercial terms out of plaintext storage 36ms
+ ✓ tests/security/security.mocked.test.ts > stored data and input > binds ciphertext to its record and detects tampering 1ms
+ ✓ tests/security/security.mocked.test.ts > stored data and input > stores hostile text as text 7ms
+ ✓ tests/security/security.mocked.test.ts > stored data and input > checks files by content and size, and encrypts them 10ms
+ ✓ tests/security/security.mocked.test.ts > request handling > blocks cross-site and origin-less writes 5ms
+ ✓ tests/security/security.mocked.test.ts > request handling > rejects oversized and invalid JSON 2ms
+ ✓ tests/security/security.mocked.test.ts > request handling > rate limits by the address the proxy saw 1ms
+ ✓ tests/security/security.mocked.test.ts > request handling > does not leak internal errors 2ms
+ ✓ tests/integration/payments.mocked.test.ts > settlement > does not let one payout settle two invoices 58ms
+ ✓ tests/integration/payments.mocked.test.ts > settlement > handles duplicate and concurrent status reports once 44ms
+ ✓ tests/integration/payments.mocked.test.ts > settlement > recovers a late payout after a reported failure 38ms
+ ✓ tests/integration/payments.mocked.test.ts > settlement > reopens a failed payment only after its signature has expired and nothing was paid 49ms
+ ✓ tests/integration/payments.mocked.test.ts > settlement > records a refund, never a settlement, then allows a new payment 33ms
+ ✓ tests/integration/payments.mocked.test.ts > settlement > ignores a status that names a different payment 21ms
+ ✓ tests/integration/payments.mocked.test.ts > double payment > returns the same quote for the same key 10ms
+ ✓ tests/integration/payments.mocked.test.ts > double payment > submits once when clicked many times 27ms
+ ✓ tests/integration/payments.mocked.test.ts > double payment > blocks a second quote, edit and cancel while money may be moving 28ms
+ ✓ tests/integration/payments.mocked.test.ts > double payment > stays locked when the submission outcome is unknown 24ms
+ ✓ tests/integration/payments.mocked.test.ts > double payment > unlocks after a definite rejection with no funds received 25ms
+ ✓ tests/integration/payments.mocked.test.ts > double payment > has a database constraint against two live payments 25ms
+ ✓ tests/integration/payments.mocked.test.ts > expiry > refuses an expired quote 19ms
+ ✓ tests/integration/payments.mocked.test.ts > expiry > expires unpaid overdue invoices but not payments in flight 44ms
+ ✓ tests/integration/payments.mocked.test.ts > drafts, listing, evidence and top-ups > derives the dashboard from stored invoices 10ms
+ ✓ tests/integration/payments.mocked.test.ts > drafts, listing, evidence and top-ups > re-checks evidence publicly and hides the transaction until published 46ms
+ ✓ tests/integration/payments.mocked.test.ts > drafts, listing, evidence and top-ups > tracks a top-up to credited 12ms
+ ✓ tests/integration/payments.mocked.test.ts > drafts, listing, evidence and top-ups > does nothing when there is nothing to reconcile 5ms
+
+ Test Files  3 passed (3)
+      Tests  117 passed (117)
+   Start at  23:20:55
+   Duration  1.56s (tests 61%, import 33%, transform 5%)
+

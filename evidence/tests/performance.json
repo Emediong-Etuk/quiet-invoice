@@ -1,0 +1,39 @@
+{
+  "note": "Local production build in the build container; not the hosted app",
+  "pages": {
+    "/": {
+      "lcpMs": 640,
+      "layoutShift": 0.001,
+      "transferKB": 310
+    },
+    "/preview": {
+      "lcpMs": 620,
+      "layoutShift": 0.001,
+      "transferKB": 285
+    },
+    "/verify": {
+      "lcpMs": 612,
+      "layoutShift": 0.02,
+      "transferKB": 383
+    },
+    "/demo": {
+      "lcpMs": 628,
+      "layoutShift": 0.017,
+      "transferKB": 301
+    }
+  },
+  "api": {
+    "/api/health": {
+      "p50Ms": 4.5,
+      "p95Ms": 6.8
+    },
+    "/api/evidence": {
+      "p50Ms": 4.1,
+      "p95Ms": 6.7
+    },
+    "/api/auth/session": {
+      "p50Ms": 3.1,
+      "p95Ms": 4.2
+    }
+  }
+}
