@@ -140,7 +140,10 @@ holds the probe output, including a signed public quote used as the control.
 - Track: NEAR Intents, Confidential Intents, $10,000. Payments is a named category.
 - Submissions close 15 January 2027, 23:59 UTC.
 - Required: codebase, app website, an X post and a video pitch.
-- Track-specific judging criteria are on HackQuest and were not read directly.
+- Criteria, read on HackQuest on 30 December 2026: originality of the approach, real-world applicability with a clear
+  target user, and production readiness ("Show a working flow and explain what is ready to use today").
+- The track asks for confidential intents in a core user flow that users can try. It does not state that a settled
+  mainnet payment is required.
 
 ## Sources
 
