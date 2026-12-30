@@ -151,7 +151,7 @@ The [threat model](docs/THREAT_MODEL.md) covers thirteen threats and what remain
 Needs Node 22 and PostgreSQL.
 
 ```bash
-git clone -b claude/wonderful-cannon-9a13ly https://github.com/Emediong-Etuk/quiet-invoice
+git clone https://github.com/Emediong-Etuk/quiet-invoice
 ```
 
 ```bash
