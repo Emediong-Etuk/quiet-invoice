@@ -17,14 +17,51 @@ invoice without seeing the rest.
 
 The free server sleeps when idle, so the first visit can take up to a minute.
 
-> **Status, 29 December 2026:** live confidential quotes, signing and submission work against
+> **Status, 30 December 2026:** live confidential quotes, signing and submission work against
 > production. **No real payment has settled yet.**
+
+## Judges, start here
+
+No wallet, key or money needed.
+
+1. Watch the [pitch](https://quietinvoice-r4i4.onrender.com/pitch.mp4) (2:24).
+2. Open the [sample app](https://quietinvoice-r4i4.onrender.com/preview) and choose **Take the tour**. You see every
+   screen in ten steps, with sample data labelled as such.
+3. In the sample app, open **Auditor** and switch between **Summary access** and **Full access**. The supplier
+   disappears from the summary.
+4. Watch the [technical walkthrough](https://quietinvoice-r4i4.onrender.com/technical.mp4) (5:01), or read the recorded
+   [production API responses](evidence/feasibility).
+
+| Track criterion | What to look at |
+| - | - |
+| Originality | A payment is tied to one invoice, and counts as settled only when the payout is found on the supplier's chain: [`evidence.ts`](src/lib/evidence.ts), [`state.ts`](src/lib/state.ts) |
+| Real-world use | Businesses paying suppliers in stablecoins, with [supplier links and auditor access](src/server/access.ts) |
+| Production readiness | [Payment flow](src/server/payments.ts), [test report](docs/TEST_REPORT.md), [threat model](docs/THREAT_MODEL.md) |
+
+### What is real and what is not
+
+| Part | Status |
+| - | - |
+| Confidential quotes, private balance, top-up addresses | Real, from the production API |
+| Signing and submitting a payment | Real, tested with an empty wallet. NEAR Intents failed it, as it should |
+| A completed top-up or payout | **Not done yet** |
+| Everything under `/preview` | Sample data, labelled on every screen |
+| NEAR Intents and chain reads in the integration and security tests | Mocked, on a real database |
+
+### Guarantees
+
+| Rule | Enforced in |
+| - | - |
+| A quote that is not confidential is refused | [`quote.ts`](src/lib/quote.ts) |
+| The wallet is only asked to sign one transfer, of the agreed amount, to the quoted address | [`intent.ts`](src/lib/intent.ts), on the server and in the browser |
+| An invoice has at most one live payment | Row lock and unique index in [`001_init.sql`](migrations/001_init.sql) |
+| Settled needs verified evidence from the supplier's chain | [`state.ts`](src/lib/state.ts) |
 
 ## The problem
 
-A normal stablecoin payment is a public record. Once competitors know a company's wallet, they can read
-its suppliers, volumes and payment dates. Importers, agencies, marketplaces and any business that pays
-partners in stablecoins has this problem.
+A normal stablecoin payment is a public record. Say a company pays the same address 12,400, then 15,900, then 21,300
+USDC over six weeks. Anyone who knows its wallet can see who that supplier is, that orders are growing, and when the
+next one is due. Importers, agencies, marketplaces and any business that pays partners in stablecoins has this problem.
 
 ## Why NEAR Confidential Intents?
 
@@ -182,3 +219,5 @@ and what is not proven.
 
 More: [deployment](docs/DEPLOYMENT.md), [security report](docs/SECURITY_REPORT.md),
 [development log](docs/DEVELOPMENT_LOG.md), [evidence](evidence/README.md).
+
+Built during the hackathon with AI assistance (Claude Code). The video narration is a synthetic voice.
