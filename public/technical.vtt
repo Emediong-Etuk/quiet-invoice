@@ -1,0 +1,256 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:02.400
+This is how QuietInvoice works,
+
+00:00:02.400 --> 00:00:04.781
+and what we can and can't prove about it.
+
+00:00:05.331 --> 00:00:07.135
+Money moves twice. First,
+
+00:00:07.135 --> 00:00:11.537
+a public top-up from BNB Chain into a private balance. Later,
+
+00:00:11.537 --> 00:00:16.083
+a private payment that ends in a public payout to the supplier.
+
+00:00:16.633 --> 00:00:20.907
+The app itself is one Next.js service with a PostgreSQL database.
+
+00:00:20.907 --> 00:00:23.865
+Invoices are encrypted before they're stored.
+
+00:00:24.415 --> 00:00:27.048
+QuietInvoice never holds funds or keys,
+
+00:00:27.048 --> 00:00:29.749
+and it has no smart contract of its own.
+
+00:00:31.149 --> 00:00:35.844
+It starts on BNB Chain. The business picks USDT or USDC,
+
+00:00:35.844 --> 00:00:40.791
+and NEAR Intents returns a deposit address for this top-up.
+
+00:00:41.341 --> 00:00:44.501
+The wallet sends one ordinary token transfer,
+
+00:00:44.501 --> 00:00:46.748
+so there's no approval to grant.
+
+00:00:46.748 --> 00:00:49.768
+The app then reads BNB Chain to confirm it.
+
+00:00:50.318 --> 00:00:53.992
+This step is public. Adding round amounts, well before paying,
+
+00:00:53.992 --> 00:00:56.185
+keeps it from pointing at an invoice.
+
+00:00:57.585 --> 00:01:00.145
+Here is the request for a payment quote.
+
+00:01:00.145 --> 00:01:03.089
+Exact output fixes what the supplier receives.
+
+00:01:03.639 --> 00:01:06.188
+The money comes from the confidential balance,
+
+00:01:06.188 --> 00:01:07.905
+and any refund goes back to it.
+
+00:01:08.455 --> 00:01:10.775
+Confidentiality is set to advanced.
+
+00:01:10.775 --> 00:01:14.818
+The API only answers this kind of request with a partner key,
+
+00:01:14.818 --> 00:01:16.541
+which stays on our server.
+
+00:01:17.941 --> 00:01:20.813
+Every answer is checked before anyone sees it.
+
+00:01:20.813 --> 00:01:23.498
+A quote that isn't confidential is refused,
+
+00:01:23.498 --> 00:01:26.495
+so there's no silent switch to a public payment.
+
+00:01:27.045 --> 00:01:30.202
+Every field we asked for has to come back unchanged,
+
+00:01:30.202 --> 00:01:32.933
+and the operator's signature has to be valid.
+
+00:01:33.483 --> 00:01:36.939
+The guaranteed minimum can't be lower than the invoice allows.
+
+00:01:38.339 --> 00:01:42.221
+This is a live quote from production, for an empty test wallet.
+
+00:01:42.221 --> 00:01:46.041
+The most that can leave is next to what the supplier receives.
+
+00:01:46.591 --> 00:01:50.601
+The wallet signs a free message to reveal its private balance.
+
+00:01:50.601 --> 00:01:52.671
+It's zero, so paying is blocked.
+
+00:01:54.071 --> 00:01:57.717
+To pay, the wallet signs a message, not a transaction.
+
+00:01:57.717 --> 00:02:01.431
+Our parser accepts exactly one instruction, a transfer.
+
+00:02:01.981 --> 00:02:05.475
+It has to come from this wallet, go to this quote's address,
+
+00:02:05.475 --> 00:02:09.319
+and move the agreed asset and amount. Otherwise nothing is signed.
+
+00:02:09.869 --> 00:02:13.155
+The same check runs on the server, and again in the browser.
+
+00:02:14.555 --> 00:02:17.398
+Paying twice is the risk we worry about most.
+
+00:02:17.398 --> 00:02:21.442
+So the payment is recorded as submitted before the network call,
+
+00:02:21.442 --> 00:02:22.832
+under a database lock.
+
+00:02:23.382 --> 00:02:25.985
+If the server crashes or the call times out,
+
+00:02:25.985 --> 00:02:29.121
+the invoice stays locked until we know what happened.
+
+00:02:30.521 --> 00:02:34.703
+An invoice has thirteen possible states. One of them has a guard:
+
+00:02:34.703 --> 00:02:38.499
+settled needs verified evidence from the destination chain.
+
+00:02:39.049 --> 00:02:41.737
+The protocol reporting success is not enough.
+
+00:02:43.137 --> 00:02:46.173
+Testing against production showed why that matters.
+
+00:02:46.173 --> 00:02:49.089
+We submitted a payment signed by an empty wallet.
+
+00:02:49.639 --> 00:02:53.964
+The API accepted it, and reported a deposit that did not exist.
+
+00:02:53.964 --> 00:02:56.573
+About thirty seconds later, it failed.
+
+00:02:57.123 --> 00:03:00.003
+QuietInvoice never showed that invoice as paid.
+
+00:03:01.403 --> 00:03:05.389
+So the app reads the payout transaction itself. The right token,
+
+00:03:05.389 --> 00:03:06.821
+to the right recipient.
+
+00:03:07.371 --> 00:03:10.487
+At least the agreed minimum, with enough confirmations,
+
+00:03:10.487 --> 00:03:12.299
+and not older than this payment.
+
+00:03:13.699 --> 00:03:17.793
+Each receipt carries a fingerprint of its contents. In this file,
+
+00:03:17.793 --> 00:03:21.571
+one digit of the amount was edited, and the page rejects it.
+
+00:03:22.121 --> 00:03:24.803
+The repository has a command-line version,
+
+00:03:24.803 --> 00:03:26.782
+which reads the chain directly.
+
+00:03:26.782 --> 00:03:30.548
+It says plainly that the private step has no public record.
+
+00:03:31.948 --> 00:03:34.586
+Privacy has limits, and the app lists them.
+
+00:03:34.586 --> 00:03:36.426
+The public can see the top-up,
+
+00:03:36.426 --> 00:03:39.187
+the payout amount and the supplier's address.
+
+00:03:39.187 --> 00:03:42.316
+It can't see that this business paid this supplier.
+
+00:03:42.866 --> 00:03:45.698
+The operator of NEAR Intents can see payments,
+
+00:03:45.698 --> 00:03:47.730
+and our server can read invoices.
+
+00:03:49.130 --> 00:03:53.345
+Suppliers and auditors get narrow access. This is sample data.
+
+00:03:53.345 --> 00:03:57.151
+A supplier's link opens one invoice, and can be revoked.
+
+00:03:57.701 --> 00:04:01.896
+An auditor's access is tied to their wallet, covers one invoice,
+
+00:04:01.896 --> 00:04:04.976
+and expires. A summary leaves the supplier out.
+
+00:04:06.376 --> 00:04:09.617
+There are one hundred and twenty automated tests.
+
+00:04:09.617 --> 00:04:12.659
+The payment lifecycle runs on a real database,
+
+00:04:12.659 --> 00:04:14.312
+with NEAR Intents mocked.
+
+00:04:14.862 --> 00:04:17.706
+Nine browser tests run against a local build,
+
+00:04:17.706 --> 00:04:21.561
+and eight against the live site. We did not measure coverage.
+
+00:04:22.961 --> 00:04:26.651
+The app is live on Render, with its database on Neon.
+
+00:04:26.651 --> 00:04:29.297
+It deploys from the public repository.
+
+00:04:30.697 --> 00:04:32.201
+Now, what isn't proven.
+
+00:04:32.201 --> 00:04:35.667
+No real payment has settled through QuietInvoice yet.
+
+00:04:36.217 --> 00:04:42.510
+We also don't know whether NEAR Intents always reports the payout transaction for a confidential payment.
+
+00:04:42.510 --> 00:04:45.327
+If it doesn't, the app waits. It doesn't guess.
+
+00:04:45.877 --> 00:04:48.522
+And there has been no external security audit.
+
+00:04:49.922 --> 00:04:54.025
+The code, the tests and the raw evidence are in the repository.
+
+00:04:54.025 --> 00:04:57.476
+The app is live, and you can try it with sample data,
+
+00:04:57.476 --> 00:04:58.583
+without a wallet.

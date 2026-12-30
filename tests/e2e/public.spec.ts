@@ -4,6 +4,9 @@ test('every page loads without errors or sideways scrolling', async ({ page }) =
   const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => m.type() === 'error' && errors.push(`${page.url()} ${m.text()}`));
   for (const p of PAGES) { await page.goto(p); await expect(page.locator('main').getByRole('heading').or(page.getByRole('alert')).first()).toBeVisible(); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), p).toBeLessThanOrEqual(0); }
   expect(errors).toEqual([]);
+  await page.goto('/demo');
+  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('video')].map((v) => v.readyState > 0 && v.duration > 60 && !v.error)), { timeout: 20_000 }).toEqual([true, true]);
+  for (const f of ['pitch', 'technical']) expect(await page.evaluate(async (f) => (await (await fetch(`/${f}.vtt`)).text()).startsWith('WEBVTT'), f)).toBe(true);
 });
 test('the tour runs all ten steps, goes back, exits and restarts', async ({ page }) => {
   await page.goto('/preview'); await expect(page.getByTestId('sample-banner')).toHaveText('Illustrative data – no blockchain transaction has occurred.');

@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>QuietInvoice video slides</title>
+<style>
+@font-face{font-family:Sans;src:url(../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2);font-weight:400 700}
+@font-face{font-family:Mono;src:url(../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2)}
+:root{--ink:#101114;--soft:#5b5e66;--line:#dfe0e4;--panel:#f3f4f6;--blue:#1b3cff;--violet:#6a5cb8;--pale:#efedf9;--green:#1a7a4c;--red:#b3372b}
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;background:#fff;color:var(--ink);font:34px/1.4 Sans}
+section{display:none;position:absolute;inset:0;padding:96px 120px}section.on{display:block}
+h1{font-size:76px;line-height:1.06;letter-spacing:-.025em;font-weight:600;max-width:1500px}h2{font-size:54px;line-height:1.1;letter-spacing:-.02em;font-weight:600}
+.soft{color:var(--soft)}.mono{font-family:Mono}[data-at]{opacity:0;transition:opacity .6s}[data-at].in{opacity:1}
+table{border-collapse:collapse;width:100%;font-size:32px;margin-top:44px}th{text-align:left;font-weight:600;color:var(--soft);font-size:28px;padding:0 20px 14px 0;border-bottom:2px solid var(--ink)}td{padding:17px 20px 17px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.who{position:relative;display:inline-block;font-family:Mono;font-size:28px;padding:2px 8px;margin-left:-8px;border-radius:5px;transition:background .5s}
+.hot .who{background:#ffe9b8}.who i{position:absolute;inset:0;background:var(--ink);border-radius:4px;transform:scaleX(0);transform-origin:left;transition:transform .5s}.hide .who i{transform:none}
+.note{position:absolute;left:120px;bottom:60px;font-size:26px;color:var(--soft)}
+.derived{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}.derived div{background:var(--panel);border-radius:14px;padding:26px 30px}.derived b{display:block;font-size:32px}.derived span{color:var(--soft);font-size:28px}
+.box{position:absolute;border:2px solid var(--line);border-radius:16px;padding:26px 30px;background:#fff}.box b{display:block;font-size:34px}.box span{font-size:27px;color:var(--soft);display:block;line-height:1.35}.box.v{background:var(--pale);border-color:var(--violet)}
+svg.w{position:absolute;inset:0;width:1920px;height:1080px}svg.w path{fill:none;stroke:var(--ink);stroke-width:3}svg.w .p{stroke:var(--violet);stroke-dasharray:10 9}svg.w text{font:27px Sans;fill:var(--soft)}
+.code{position:absolute;inset:0;background:#fff;padding:70px 90px}.code .f{font:26px Mono;color:var(--soft);padding-bottom:20px;border-bottom:2px solid var(--ink);margin-bottom:26px}
+  .ln{font:28px/1.5 Mono;white-space:pre-wrap;padding:1px 18px 1px 78px;text-indent:-60px;border-radius:6px;transition:opacity .4s,background .4s}.ln em{font-style:normal;color:#a3a6ae;display:inline-block;width:60px;text-indent:0}.dim .ln{opacity:.32}.dim .ln.hi{opacity:1;background:#e9edff}
+.k{color:#1b3cff}.s{color:#1a7a4c}.c{color:#7a7d86}
+.st{display:flex;flex-wrap:wrap;gap:20px;margin-top:60px;max-width:1680px}.st span{border:2px solid var(--line);border-radius:12px;padding:22px 32px;font-size:38px;transition:opacity .5s}.st.focus span:not(.g){opacity:.35}.st .g{border-color:var(--line)}.st.focus .g{border-color:var(--green);color:var(--green);font-weight:600}
+.big{display:grid;gap:44px;margin-top:70px;max-width:1560px}.big>div{border-top:2px solid var(--ink);padding-top:26px;font-size:42px;line-height:1.3}.big .soft{font-size:32px;display:block;margin-top:8px}
+.tl{margin-top:70px;display:grid;gap:30px}.tl>div{display:grid;grid-template-columns:330px 1fr;font-size:38px;border-top:1px solid var(--line);padding-top:26px}.tl .mono{font-size:32px}
+#term{background:#101114;color:#e8e9ec;padding:70px 90px}#term pre{font:24px/1.55 Mono;white-space:pre-wrap}#term .ok{color:#7fd6a5}#term .cmd{color:#9fb0ff}
+.end{display:grid!important;align-content:center;gap:34px}.end:not(.on){display:none!important}.end p{font-size:38px}
+</style>
+<section id="problem"><h2>What a public chain shows about supplier payments</h2>
+<table id="t1"><tr><th>Date</th><th>From</th><th>To</th><th>Amount</th></tr></table>
+<div class="derived"><div data-at="1"><b>Supplier list</b><span>Three companies</span></div><div data-at="1"><b>Order sizes</b><span>Rising at one supplier</span></div><div data-at="1"><b>Delivery calendar</b><span>First and third weeks</span></div></div><p class="note">Illustration with invented data</p></section>
+<section id="solution"><h2>With QuietInvoice</h2><table id="t2"><tr><th>Date</th><th>From</th><th>To</th><th>Amount</th></tr></table>
+<p data-at="2" style="margin-top:48px;max-width:1500px">The payout, its amount and the supplier’s address stay public. The business behind it does not appear.</p><p class="note">Illustration with invented data</p></section>
+<section id="limits-pitch"><h2>Limits</h2><div class="big"><div data-at="0">The operator of NEAR Intents can see payments.<span class="soft">The public cannot see who paid.</span></div><div data-at="1">No real payment has settled through QuietInvoice yet.<span class="soft">Tested live: quotes, private balance, signing. Not tested: a completed payout.</span></div></div></section>
+<section id="end-pitch" class="end"><h1>QuietInvoice</h1><p>Pay your suppliers. Keep your business private.</p><p class="mono" style="font-size:32px;color:var(--blue)">quietinvoice-r4i4.onrender.com</p><p class="mono soft" style="font-size:30px">github.com/Emediong-Etuk/quiet-invoice</p></section>
+<section id="arch"><h2>How QuietInvoice works</h2>
+<svg class="w"><g data-at="1"><path d="M490 440H760"/><path d="M748 430l14 10-14 10"/><text x="510" y="420">public top-up</text></g><g data-at="1"><path d="M1160 440H1400"/><path d="M1388 430l14 10-14 10"/><text x="1180" y="420">public payout</text></g><g data-at="2"><path d="M300 530V730H760"/><path d="M748 720l14 10-14 10"/><text x="330" y="710">signs one message</text><path d="M960 660V540"/><path d="M950 552l10-14 10 14"/><text x="985" y="612">quotes, submissions</text><path d="M1160 730H1400"/><path d="M1388 720l14 10-14 10"/></g></svg>
+<div class="box" style="left:120px;top:350px;width:370px;height:180px"><b>Business wallet</b><span>USDT or USDC on BNB Chain</span></div>
+<div class="box v" data-at="1" style="left:762px;top:340px;width:398px;height:200px"><b>Private balance</b><span>NEAR Confidential Intents</span></div>
+<div class="box" data-at="1" style="left:1402px;top:350px;width:398px;height:180px"><b>Supplier wallet</b><span>Base, Arbitrum or BNB Chain</span></div>
+<div class="box" data-at="2" style="left:762px;top:660px;width:398px;height:150px"><b>QuietInvoice</b><span>One Next.js service</span></div>
+<div class="box" data-at="2" style="left:1402px;top:660px;width:398px;height:150px"><b>PostgreSQL</b><span>Encrypted invoices</span></div>
+<p data-at="3" style="position:absolute;left:120px;bottom:90px">Holds no funds or keys. Deploys no smart contract.</p></section>
+<section id="states"><h2>Thirteen invoice states, one guarded</h2><div class="st" id="stl"></div><p data-at="0b" style="margin-top:64px" class="mono"></p><p data-at="1" style="margin-top:56px;font-size:38px;max-width:1500px"><b>Settled</b> needs a payout found on the supplier’s network. A success report is not enough.</p></section>
+<section id="finding"><h2>What production did with an empty wallet</h2><div class="tl"><div data-at="0"><span class="mono">Submitted</span><span>A signed payment of 5 USDC, with nothing in the balance</span></div><div data-at="1"><span class="mono">201 accepted</span><span>Status PROCESSING, with a deposited amount that did not exist</span></div><div data-at="1b"><span class="mono">About 30 s later</span><span>Status FAILED</span></div><div data-at="2"><span class="mono">QuietInvoice</span><span><b>Never showed the invoice as paid</b></span></div></div><p class="note">Recorded on 29 December 2026. See docs/TEST_REPORT.md</p></section>
+<section id="limits-technical"><h2>What isn’t proven</h2><div class="big"><div data-at="0">No real payment has settled through QuietInvoice yet.</div><div data-at="1">NEAR Intents may not always report a confidential payment’s payout transaction.<span class="soft">Without it, the app waits. It does not guess.</span></div><div data-at="2">There has been no external security audit.</div></div></section>
+<section id="end-technical" class="end"><h1>Check it yourself</h1><p>Source, tests and raw evidence</p><p class="mono" style="font-size:32px;color:var(--blue)">github.com/Emediong-Etuk/quiet-invoice</p><p>Sample app, no wallet needed</p><p class="mono" style="font-size:32px;color:var(--blue)">quietinvoice-r4i4.onrender.com/preview</p></section>
+<section id="code" class="code"></section><section id="term"><pre></pre></section>
+<script>
+const rows=[['3 Nov','0x7Ac1…9e04','0x51Bd…c8F2','12,400 USDC'],['17 Nov','0x7Ac1…9e04','0xE09a…41d7','3,150 USDC'],['1 Dec','0x7Ac1…9e04','0x51Bd…c8F2','15,900 USDC'],['3 Dec','0x7Ac1…9e04','0x2fC6…77A0','860 USDC'],['15 Dec','0x7Ac1…9e04','0x51Bd…c8F2','21,300 USDC']];
+for(const id of ['t1','t2'])document.getElementById(id).insertAdjacentHTML('beforeend',rows.map(r=>`<tr><td>${r[0]}</td><td><span class="who">${r[1]}<i></i></span></td><td class="mono" style="font-size:28px">${r[2]}</td><td>${r[3]}</td></tr>`).join(''));
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const color=l=>{const m=l.match(/^(\s*)(\/\/.*|\*.*|\/\*.*)$/);if(m)return m[1]+`<span class="c">${esc(m[2])}</span>`;return esc(l).replace(/('[^']*'|"[^"]*"|`[^`]*`)|\b(const|await|async|function|return|throw|new|if|for|of|let|true|false|null|export|import|try|catch|typeof)\b/g,(x,s,k)=>s?`<span class="s">${s}</span>`:`<span class="k">${k}</span>`)};
+let hi=[];
+window.fit=()=>{const b=document.querySelector('section.on .b');if(b)for(let z=1;z>.5&&b.lastChild.getBoundingClientRect().bottom>1035;z-=.02)b.style.zoom=z};
+window.show=(id,data)=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));const el=document.getElementById(id);el.querySelectorAll('.in').forEach(x=>x.classList.remove('in'));
+ if(id==='code'){hi=data.hi;el.innerHTML=`<div class="f">${data.file}</div><div class="b">${data.lines.map(([n,t])=>`<div class="ln" data-n="${n}"><em>${n}</em>${color(t)}</div>`).join('')}</div>`;}
+ if(id==='term')el.querySelector('pre').innerHTML='';if(id==='states')document.getElementById('stl').innerHTML=data.map(s=>`<span class="${s==='Settled'?'g':''}">${s}</span>`).join('')};
+window.cue=n=>{const el=document.querySelector('section.on');el.querySelectorAll(`[data-at="${n}"]`).forEach(x=>x.classList.add('in'));
+ if(el.id==='problem'&&n==1)document.getElementById('t1').classList.add('hot');if(el.id==='solution'&&n==1)document.getElementById('t2').classList.add('hide');if(el.id==='states'&&n==='0b')document.getElementById('stl').classList.add('focus');
+ if(el.id==='code'&&hi[n]){el.classList.add('dim');el.querySelectorAll('.ln').forEach(l=>l.classList.toggle('hi',hi[n].includes(+l.dataset.n)))}};
+window.term=l=>{document.querySelector('#term pre').insertAdjacentHTML('beforeend',l+'\n')};
+</script></html>

@@ -14,5 +14,7 @@
   now read live.
 - A browser test that failed on one run exposed the shared request counter. An earlier commit recorded that failing run; the
   fix and a passing run followed.
+- The videos are built by [`video/`](../video): live app footage with an empty test wallet, labelled sample screens and code
+  read from this repository. The narration is a synthetic voice, Kokoro (Apache-2.0).
 - Left out: paying a supplier's private balance (no public evidence of payment), WalletConnect (needs a
   third-party relay and project ID), and a custom contract (no need).

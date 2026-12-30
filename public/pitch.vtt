@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.021
+When a business pays a supplier on a public blockchain,
+
+00:00:04.021 --> 00:00:07.939
+anyone can read it: who paid, who got paid, how much, and when.
+
+00:00:08.489 --> 00:00:12.440
+Line up a few months of those payments and you have a supplier list,
+
+00:00:12.440 --> 00:00:14.590
+order sizes, and a delivery calendar.
+
+00:00:15.140 --> 00:00:16.607
+Competitors can use that.
+
+00:00:16.607 --> 00:00:19.364
+So can anyone who wants to target the business.
+
+00:00:20.764 --> 00:00:22.535
+QuietInvoice breaks that link.
+
+00:00:23.085 --> 00:00:26.890
+A business adds money to a private balance from BNB Chain,
+
+00:00:26.890 --> 00:00:30.893
+then pays invoices from it through NEAR Confidential Intents.
+
+00:00:31.443 --> 00:00:35.014
+The supplier still receives an ordinary stablecoin payment.
+
+00:00:35.014 --> 00:00:38.888
+What the public chain no longer shows is which business sent it.
+
+00:00:40.288 --> 00:00:43.989
+This is the live app. An invoice needs the supplier's address,
+
+00:00:43.989 --> 00:00:47.093
+the amount, and the least that is allowed to arrive.
+
+00:00:48.493 --> 00:00:51.353
+The quote comes from NEAR Intents in production.
+
+00:00:51.353 --> 00:00:54.511
+It shows the most that can leave the private balance,
+
+00:00:54.511 --> 00:00:56.835
+and exactly what the supplier receives.
+
+00:00:57.385 --> 00:01:00.162
+If a quote isn't confidential, it's refused.
+
+00:01:00.162 --> 00:01:01.929
+There is no public fallback.
+
+00:01:02.479 --> 00:01:06.366
+To pay, the wallet signs one message, for this payment only.
+
+00:01:06.366 --> 00:01:09.540
+This test wallet is empty, so the app stops here.
+
+00:01:10.940 --> 00:01:14.381
+From here the screens use sample data, and they say so.
+
+00:01:14.381 --> 00:01:20.199
+An invoice becomes settled only after the app finds the payout on the supplier's own network.
+
+00:01:20.749 --> 00:01:23.991
+The receipt carries a fingerprint, so any later change shows.
+
+00:01:25.391 --> 00:01:28.223
+The business keeps its supplier list to itself.
+
+00:01:28.223 --> 00:01:30.693
+The supplier sees only their own invoice,
+
+00:01:30.693 --> 00:01:32.922
+and can check that the money arrived.
+
+00:01:33.472 --> 00:01:36.874
+An accountant or auditor can be given a single invoice,
+
+00:01:36.874 --> 00:01:40.585
+for a limited time. They see a summary without the supplier,
+
+00:01:40.585 --> 00:01:41.451
+or everything.
+
+00:01:42.851 --> 00:01:46.797
+Receipts can be checked by anyone who holds one. In this file,
+
+00:01:46.797 --> 00:01:50.680
+one digit of the amount was changed, and the page rejects it.
+
+00:01:51.230 --> 00:01:52.866
+For an unchanged receipt,
+
+00:01:52.866 --> 00:01:56.334
+the browser reads the payout from the network itself.
+
+00:01:56.334 --> 00:01:59.017
+A script in the repository does the same.
+
+00:02:00.417 --> 00:02:03.541
+Two honest limits. The public can't see who paid,
+
+00:02:03.541 --> 00:02:05.899
+but the operator of NEAR Intents can.
+
+00:02:06.449 --> 00:02:11.242
+And no real payment has settled through QuietInvoice yet. Live quotes,
+
+00:02:11.242 --> 00:02:15.281
+balances and signing are tested. A completed payout is not.
+
+00:02:16.681 --> 00:02:20.841
+This is QuietInvoice. Pay your suppliers. Keep your business private.

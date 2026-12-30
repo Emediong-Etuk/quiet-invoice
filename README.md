@@ -11,6 +11,8 @@ invoice without seeing the rest.
 | - | - |
 | App | https://quietinvoice-r4i4.onrender.com |
 | Demo center | https://quietinvoice-r4i4.onrender.com/demo |
+| Pitch video | https://quietinvoice-r4i4.onrender.com/pitch.mp4 |
+| Technical video | https://quietinvoice-r4i4.onrender.com/technical.mp4 |
 | Verify a payment | https://quietinvoice-r4i4.onrender.com/verify |
 
 The free server sleeps when idle, so the first visit can take up to a minute.
